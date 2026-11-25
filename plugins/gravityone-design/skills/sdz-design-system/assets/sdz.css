@@ -1,0 +1,2733 @@
+/* SDZ design system: shared CSS (tokens + .ds-* components).
+   Compiled from SDZ_control_tower/app/src/styles.scss on 2026-11-25. Do not edit by hand: change the source, recompile, copy here.
+   Load DM Sans first: https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap
+   Asset URLs are relative to this file (background-pattern.png, frontdoor-bg.webp, patterns/).
+   Post-compile edits: asset URLs made relative; app-icon selectors widened to :is(app-icon, svg.lucide) for plain HTML with Lucide. */
+@charset "UTF-8";
+/*
+ * SDZ Control Tower. Every value follows the SDZ Design System (Figma GOoqbxrNv9TxD8dmxoZ7O5, see ../../DESIGN_TOKENS.md).
+ * The AFP module's older token names are kept and pointed at design-system values so its components restyle in one place.
+ */
+:root {
+  --font: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Design-system tokens used by Control Tower components */
+  --global-white: #ffffff;
+  --global-bg-subtle: #f5f7fa;
+  --global-surface-subtle: #f5f7fa;
+  --global-surface-raised: #e9edf3;
+  --global-surface-disabled: #fafafa;
+  --global-bg-disabled: #f5f5f5; /* radio and checkbox disabled fill (Check boxes / radio buttons 642:10511) */
+  --global-border-subtle: #e6e6e6;
+  --global-border-default: #d3d3d3;
+  --global-border-strong: #a3a3a3;
+  --global-text-primary: #0b0b0b;
+  --global-text-secondary: #404040;
+  --global-text-tertiary: #727272;
+  --global-text-disabled: #d3d3d3;
+  --global-icon-default: #404040;
+  --global-icon-subtle: #727272;
+  --global-icon-light: #a3a3a3;
+  --primary-bg-subtle: #edf5ff;
+  --primary-bg-raised: #d6e9ff;
+  --primary-bg-bold: #1e79ff;
+  --primary-border-subtle: #b5d8ff;
+  --primary-border-default: #489fff;
+  --primary-border-strong: #0736bb;
+  --primary-text-default: #0736bb;
+  --utility-primary-600: #065bff;
+  --utility-primary-700: #0047f5;
+  --secondary-bg-subtle: #f9f5ed;
+  --secondary-bg-raised: #f1ead0;
+  --secondary-bg-bold: #ba8938;
+  --secondary-border-subtle: #e5d4a3;
+  --secondary-border-default: #ca9f49;
+  --secondary-text-default: #a06c2e;
+  --secondary-icon-default: #ba8938;
+  --success-bg-subtle: #f0fdf4;
+  --success-border-subtle: #bbf7d0;
+  --success-text-default: #15803d;
+  --success-icon-subtle: #22c55e;
+  --warning-bg-subtle: #fffbeb;
+  --warning-border-subtle: #fde68a;
+  --warning-text-default: #b45309;
+  --warning-icon-subtle: #f59e0b;
+  --error-bg-subtle: #fef2f2;
+  --error-border-subtle: #fecaca;
+  --error-text-default: #b91c1c;
+  --error-icon-subtle: #ef4444;
+  --utility-violet-50: #f1f2fc;
+  --utility-violet-200: #cfd1f6;
+  --utility-violet-400: #9793e6;
+  --utility-violet-700: #644eb4;
+  --utility-purple-50: #fbf6fd;
+  --utility-purple-200: #ecd8f6;
+  --utility-purple-400: #cc90e2;
+  --utility-purple-700: #803695;
+  --utility-teal-50: #f2fbfa;
+  --utility-teal-200: #a4ebe4;
+  --utility-teal-300: #79dcd6;
+  --utility-teal-600: #1d8477;
+  --utility-orange-50: #fff7ed;
+  --utility-orange-200: #fed7aa;
+  --utility-orange-700: #c2410c;
+  --utility-lime-50: #fbfde9;
+  --utility-lime-200: #edf699;
+  --utility-lime-700: #888711;
+  --utility-pink-50: #fcf3f7;
+  --utility-pink-200: #f8d2e2;
+  --utility-pink-700: #b2244b;
+  --surface-10: rgba(255, 255, 255, 0.10);
+  --surface-15: rgba(255, 255, 255, 0.15);
+  --surface-25: rgba(255, 255, 255, 0.25);
+  --surface-50: rgba(255, 255, 255, 0.50);
+  --surface-75: rgba(255, 255, 255, 0.75);
+  --inverse-5: rgba(11, 11, 11, 0.05);
+  --inverse-10: rgba(11, 11, 11, 0.10);
+  --inverse-50: rgba(11, 11, 11, 0.50);
+  --subtle-15: rgba(233, 237, 243, 0.15);
+  --primary-5: rgba(7, 54, 187, 0.05);
+  --secondary-brand-25: rgba(186, 137, 56, 0.25);
+  --ai-highlight-text: #351a8d;
+  --gradient-dark-blue: linear-gradient(180deg, #0d369b 0%, #0d225e 100%);
+  --gradient-shell: linear-gradient(90.19deg, #0d225e 0%, #330f75 99.8%);
+  --gradient-multi-dark-1: linear-gradient(180deg, #0d369b 0%, #3b2986 100%);
+  --gradient-ai-digest: linear-gradient(51.3deg, rgba(55,100,246,0.10) 3.97%, rgba(191,137,191,0.10) 55.27%, rgba(233,129,52,0.10) 98.4%);
+  /* Gradient light blue (Frontdoor card 887:26612): radial from the top-right corner, #f5f7fa to #1e79ff at 10% over white. */
+  --gradient-frontdoor-card: radial-gradient(ellipse 345px 217px at 100% -7%, rgba(245,247,250,0.10) 0%, rgba(191,216,251,0.10) 25%, rgba(138,184,253,0.10) 50%, rgba(84,153,254,0.10) 75%, rgba(57,137,254,0.10) 87.5%, rgba(30,121,255,0.10) 100%), #ffffff;
+  --corner-md: 8px;
+  --corner-lg: 10px;
+  --corner-xl: 12px;
+  --corner-full: 999px;
+  --shadow-basic: 0 2px 8px 0 rgba(11,11,11,0.05);
+  --shadow-primary: 2px 4px 8px -2px rgba(11,11,11,0.05), 2px 8px 12px -4px rgba(11,11,11,0.10);
+  --shadow-subtle: 0 1px 1px 0 rgba(11,11,11,0.05), 0 2px 4px 0 rgba(11,11,11,0.10);
+  --shadow-2: 0 1px 4px 0 rgba(1,10,15,0.04), 0 4px 10px 0 rgba(1,10,15,0.08);
+  --shadow-icon-tile: 0 1px 0.5px rgba(1,10,15,0.04), 0 2px 2px rgba(1,10,15,0.10);
+  --focus-ring: 0 0 0 4px rgba(7,54,187,0.10);
+  /* Spacing (design system Spacing & Radius). Layout rule: 16px page gutter, 16px between sections, 16px panel padding, 12px between tiles. */
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 6px;
+  --spacing-md: 8px;
+  --spacing-lg: 10px;
+  --spacing-xl: 12px;
+  --spacing-xxl: 16px;
+  --spacing-3xl: 20px;
+  --spacing-4xl: 24px;
+  --spacing-5xl: 32px;
+  --spacing-6xl: 40px;
+  --spacing-7xl: 48px;
+  --spacing-8xl: 64px;
+  --spacing-9xl: 80px;
+  --spacing-10xl: 96px;
+  --page-gutter: var(--spacing-xxl);
+  --section-gap: var(--spacing-xxl);
+  --panel-padding: var(--spacing-xxl);
+  --tile-gap: var(--spacing-xl);
+  /* Shell (design system Main layout 985:82686) */
+  --pm-header-height: 72px;
+  --pm-shell-navy: #0d225e;
+  --pm-shell-overlay: var(--gradient-shell);
+  --pm-shell-bg-image: url('background-pattern.png');
+  --pm-content-bg: #f5f7fa;
+  /* Primary tab (main and page navigation, Figma 362:50329). Not on the Colors / Effects pages: the label #2f2f2f and the
+     0 1px 2px 14% shadow are read off the frame (DESIGN_TOKENS gap). */
+  --tab-label: #2f2f2f;
+  --tab-selected-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.14);
+  /* Side drawer: the Strategy & Horizon Scanning drawer (shared/drawer-host, shared/form-drawer) is the one look for every module
+     (user, 11 Nov 2026): a floating panel inset 16 from the window, radius 16, blurred scrim, grey body holding white cards. */
+  --drawer-inset: var(--spacing-xxl);
+  --drawer-radius: 16px;
+  --drawer-scrim: rgba(18, 24, 38, 0.28);
+  --drawer-scrim-blur: 6px;
+  --drawer-shadow: rgba(25, 33, 61, 0.28) 0 24px 60px 0;
+  --drawer-body-bg: var(--pm-content-bg);
+  --drawer-card-border: #e6e6e6;
+  /* Top bar */
+  --top-bar-on-dark: #ffffff;
+  --top-bar-on-dark-muted: rgba(255, 255, 255, 0.65);
+  --top-bar-divider-color: rgba(255, 255, 255, 0.32);
+  --top-bar-search-bg: rgba(255, 255, 255, 0.1);
+  --top-bar-search-bg-hover: rgba(255, 255, 255, 0.18);
+  --top-bar-search-border: rgba(255, 255, 255, 0.32);
+  --top-bar-search-border-hover: rgba(255, 255, 255, 0.45);
+  --top-bar-avatar-bg: rgba(255, 255, 255, 0.15);
+  /* Side rail (design system: gradient dark blue) */
+  --pmo-sidebar-bg: var(--gradient-dark-blue);
+  --pmo-sidebar-rail-text: rgba(255, 255, 255, 0.75);
+  --pmo-sidebar-rail-hover-bg: var(--surface-10);
+  --pmo-sidebar-rail-active-bg: var(--subtle-15);
+  --pmo-sidebar-toggle-bg: #ffffff;
+  --pmo-sidebar-toggle-hover: var(--primary-bg-subtle);
+  /* Brand */
+  --color-primary: #0736bb;
+  --color-primary-soft: rgba(7, 54, 187, 0.08);
+  --color-on-primary: #ffffff;
+  --color-brand-green: #1e79ff; /* AFP's green call-to-action accent → design-system primary bold */
+  --brand-olive: #ca9f49;
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+  --digest-icon: #9793e6;
+  /* Threat / opportunity semantics */
+  --threat: #ef4444;
+  --threat-soft: #fef2f2;
+  --opportunity: #22c55e;
+  --opportunity-soft: #f0fdf4;
+  /* Text */
+  --text: #0b0b0b;
+  --color-ink: #0b0b0b;
+  --color-text-strong: #404040;
+  --color-text-muted: #404040;
+  --color-text-faint: #727272;
+  --text-table: #404040;
+  /* Surfaces and lines */
+  --line: #e6e6e6;
+  --color-border-hairline: #e6e6e6;
+  --color-border-muted: #e6e6e6;
+  --surface-subtle: #f5f7fa;
+  --hero-overlay: var(--gradient-shell);
+  --digest-gradient: var(--gradient-ai-digest);
+  /* Elevation, radius, motion */
+  --shadow-card: 0 1px 1px 0 rgba(1, 10, 15, 0.04), 0 2px 4px 0 rgba(1, 10, 15, 0.08);
+  --shadow-panel: 0 1px 1px 0 rgba(1, 10, 15, 0.04), 0 2px 4px 0 rgba(1, 10, 15, 0.08);
+  --frontdoor-tab-active-shadow: rgba(11, 11, 11, 0.05) 0 2px 4px;
+  --radius-pill: 999px;
+  --motion-fast: 0.16s;
+  --motion-medium: 0.26s;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: #f5f7fa;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Shared building blocks used across pages (StrategyDotZero class vocabulary). */
+.page-pad {
+  padding: 0 var(--spacing-4xl) var(--spacing-4xl);
+}
+
+/* Dashboard card (S&HS insights, data blocks): the .ds-section frame (white, 1px border-subtle, radius 12, padding 16, no shadow). */
+.krow__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  min-width: 0;
+  padding: var(--panel-padding);
+  box-sizing: border-box;
+  background: var(--global-white);
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-xl);
+}
+
+.krow__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+/* KPI card header (340:2222): title 14/20 Medium primary text; 16px arrow in a 24px white circle (padding 4). */
+.krow__title {
+  color: var(--global-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.krow__arrow {
+  display: flex;
+  padding: var(--spacing-xs);
+  border-radius: var(--corner-full);
+  background: var(--global-white);
+  box-shadow: var(--shadow-subtle);
+  color: var(--global-text-primary);
+}
+
+.krow__value {
+  color: var(--global-text-primary);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.krow__sub {
+  color: var(--global-text-tertiary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.krow__note {
+  color: var(--global-text-secondary);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* Motion, copied from the StrategyDotZero console */
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes motion-drawer-in {
+  from {
+    opacity: 0.96;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes motion-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: 0.36s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Print a side drawer (DrawerHost.print, user 20 Oct 2026): only the panel, full width, no page chrome or buttons. */
+@media print {
+  body.print-drawer * {
+    visibility: hidden !important;
+  }
+  body.print-drawer .sd-panel, body.print-drawer .sd-panel * {
+    visibility: visible !important;
+  }
+  body.print-drawer *:has(.sd-panel) {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  body.print-drawer .sd-panel {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    animation: none !important;
+    overflow: visible !important;
+  }
+  body.print-drawer .sd-body {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    background: #fff !important;
+    padding: var(--spacing-md) 0 0 !important;
+  }
+  body.print-drawer .sd-header {
+    border: 0 !important;
+    padding: 0 0 var(--spacing-md) !important;
+  }
+  body.print-drawer .sd-header button, body.print-drawer .sd-header app-ask-dotz, body.print-drawer .sd-backdrop,
+  body.print-drawer .no-print, body.print-drawer .sd-panel button.cta {
+    display: none !important;
+  }
+  body.print-drawer section, body.print-drawer article, body.print-drawer li {
+    break-inside: avoid;
+  }
+}
+/* Print one assessment brief (doc 11 screen 6): only the A4 sheet, full width, no shell or drawer chrome. */
+@media print {
+  body.print-brief * {
+    visibility: hidden !important;
+  }
+  body.print-brief .ab-sheet, body.print-brief .ab-sheet * {
+    visibility: visible !important;
+  }
+  body.print-brief *:has(.ab-sheet) {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    animation: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  body.print-brief .ab-sheet {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+  }
+  body.print-brief .sd-backdrop {
+    display: none !important;
+  }
+}
+/* Print Futures Spotlight (doc 07 §20): only the item view, full width, no shell, menu or buttons. */
+@media print {
+  body.print-spotlight * {
+    visibility: hidden !important;
+  }
+  body.print-spotlight .fs-print, body.print-spotlight .fs-print * {
+    visibility: visible !important;
+  }
+  body.print-spotlight *:has(.fs-print) {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+  body.print-spotlight .fs-print {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+  }
+  body.print-spotlight .fs-print .no-print {
+    display: none !important;
+  }
+  body.print-spotlight .fs-print .fs-card {
+    display: block !important;
+    border: 0 !important;
+  }
+  body.print-spotlight .fs-print .fs-body {
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  body.print-spotlight .fs-print section, body.print-spotlight .fs-print article {
+    break-inside: avoid;
+  }
+}
+/* Native selects (user, 26 Oct 2026): the chevron sits as far from the right edge as the text does from the left.
+   The browser arrow hugs the border, so every select draws its own chevron with a 12px inset on both sides. */
+select:not([multiple]):not([size]) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: var(--spacing-5xl) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23566071' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px 14px;
+}
+
+/* =====================================================================================================
+   SDZ Design System components, shared by every module and screen (user, 3 Nov 2026: keep it consistent).
+   Source: Tabs page 15:22 (Primary tab 869:60488, Secondary tab 869:60565, Toggle tab 869:60648),
+   Frontdoor card 887:26612 with Card Patterns 887:26553, Portfolio banner in 362:50171 (Article 362:50350).
+   Use these classes instead of page-local copies.
+   ===================================================================================================== */
+/* Primary tab = the main and page navigation rows (Figma 362:50329, decided 11 Nov 2026): 36 high, padding 8/16, gap 4, radius full,
+   16px leading icon, 12/16 label in --tab-label; unselected Regular on transparent, selected Medium on a white pill with
+   --tab-selected-shadow (0 1px 2px, 14% black) and a primary icon. */
+.ds-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+}
+
+.ds-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  height: 36px;
+  padding: var(--spacing-md) var(--spacing-xxl);
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--corner-full);
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--tab-label);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ds-tab :is(app-icon, svg.lucide), .ds-tab svg {
+  color: var(--tab-label);
+}
+.ds-tab:hover {
+  background: var(--inverse-5);
+}
+.ds-tab.active, .ds-tab.is-active, .ds-tab[aria-selected=true] {
+  background: var(--global-white);
+  box-shadow: var(--tab-selected-shadow);
+  font-weight: 500;
+  color: var(--tab-label);
+}
+.ds-tab.active :is(app-icon, svg.lucide), .ds-tab.active svg, .ds-tab.is-active :is(app-icon, svg.lucide), .ds-tab.is-active svg, .ds-tab[aria-selected=true] :is(app-icon, svg.lucide), .ds-tab[aria-selected=true] svg {
+  color: var(--primary-text-default);
+}
+.ds-tab:disabled, .ds-tab.disabled, .ds-tab.locked, .ds-tab[aria-disabled=true] {
+  color: var(--global-text-disabled);
+  background: transparent;
+  cursor: default;
+}
+.ds-tab:disabled :is(app-icon, svg.lucide), .ds-tab:disabled svg, .ds-tab.disabled :is(app-icon, svg.lucide), .ds-tab.disabled svg, .ds-tab.locked :is(app-icon, svg.lucide), .ds-tab.locked svg, .ds-tab[aria-disabled=true] :is(app-icon, svg.lucide), .ds-tab[aria-disabled=true] svg {
+  color: var(--global-text-disabled);
+}
+.ds-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.ds-tab .ds-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--spacing-xs);
+  box-sizing: border-box;
+  border-radius: var(--corner-full);
+  background: var(--inverse-5);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 400;
+  color: var(--global-text-tertiary);
+}
+.ds-tab.active .ds-count, .ds-tab.is-active .ds-count, .ds-tab[aria-selected=true] .ds-count {
+  background: var(--global-white);
+}
+
+/* Secondary (page) tab: 28 high, padding 4/12/8, gap 6, 12/16 Regular; selected has a 1px #ca9f49 underline; the row has a 1px border-subtle baseline. */
+.ds-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--global-border-subtle);
+}
+
+.ds-subtab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  height: 28px;
+  padding: var(--spacing-xs) var(--spacing-xl) var(--spacing-md);
+  box-sizing: border-box;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--global-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ds-subtab:hover {
+  color: var(--global-text-primary);
+}
+.ds-subtab.active, .ds-subtab.is-active, .ds-subtab[aria-selected=true] {
+  color: var(--global-text-primary);
+  border-bottom-color: var(--secondary-border-default);
+}
+.ds-subtab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Toggle tab (segmented control): container padding 4 on bg-subtle, segments 28 high, padding 6/12, 12/16; selected white Medium, no shadow. */
+.ds-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--spacing-xs);
+  border-radius: var(--corner-full);
+  background: var(--global-bg-subtle);
+}
+
+.ds-toggle > label > input[type=radio], .ds-toggle > label > input[type=checkbox] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ds-toggle > label:has(> input:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.ds-toggle > button, .ds-toggle > a, .ds-toggle > label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  min-width: 48px;
+  height: 28px;
+  padding: var(--spacing-sm) var(--spacing-xl);
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--corner-full);
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--global-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ds-toggle > button:hover, .ds-toggle > a:hover, .ds-toggle > label:hover {
+  color: var(--global-text-primary);
+}
+.ds-toggle > button.on, .ds-toggle > button.active, .ds-toggle > button.is-active, .ds-toggle > button[aria-selected=true], .ds-toggle > button[aria-pressed=true], .ds-toggle > button[aria-checked=true], .ds-toggle > button:has(> input:checked), .ds-toggle > a.on, .ds-toggle > a.active, .ds-toggle > a.is-active, .ds-toggle > a[aria-selected=true], .ds-toggle > a[aria-pressed=true], .ds-toggle > a[aria-checked=true], .ds-toggle > a:has(> input:checked), .ds-toggle > label.on, .ds-toggle > label.active, .ds-toggle > label.is-active, .ds-toggle > label[aria-selected=true], .ds-toggle > label[aria-pressed=true], .ds-toggle > label[aria-checked=true], .ds-toggle > label:has(> input:checked) {
+  background: var(--global-white);
+  color: var(--global-text-primary);
+  font-weight: 500;
+}
+.ds-toggle > button:disabled, .ds-toggle > a:disabled, .ds-toggle > label:disabled {
+  color: var(--global-text-disabled);
+  cursor: default;
+}
+
+/* Count inside a toggle segment (Gap: base rule): 11/16 tertiary, 4px after the label. */
+.ds-toggle__count {
+  margin-left: var(--spacing-xs);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--global-text-tertiary);
+}
+
+/* Front-door card (887:26612): 240 high, padding 12, radius 10, 4px white border, shadow basic, light-blue radial gradient,
+   white icon tile (padding 8, radius 8, 20px icon), title 14/20 SemiBold, description 11/16 secondary,
+   white round arrow CTA bottom right, a 120px card pattern bottom left (left -36, top 148). */
+/* Fixed 190px for every front-door card (user, 17 Nov 2026; the file draws 240px). */
+.ds-frontdoor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-xl);
+  min-width: 0;
+  height: 190px;
+  padding: var(--spacing-xl);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 4px solid var(--global-white);
+  border-radius: var(--corner-lg);
+  background: var(--gradient-frontdoor-card);
+  box-shadow: var(--shadow-basic);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow var(--motion-fast);
+}
+.ds-frontdoor:hover {
+  box-shadow: var(--shadow-primary);
+}
+.ds-frontdoor:hover .ds-frontdoor__cta {
+  box-shadow: var(--focus-ring);
+}
+.ds-frontdoor:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-primary), var(--focus-ring);
+}
+
+.ds-frontdoor__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.ds-frontdoor__icon {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: var(--spacing-md);
+  border-radius: var(--corner-md);
+  background: var(--global-white);
+  box-shadow: var(--shadow-icon-tile);
+  color: var(--primary-text-default);
+}
+
+.ds-frontdoor__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.ds-frontdoor__title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--global-text-primary);
+}
+
+.ds-frontdoor__desc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--global-text-secondary);
+}
+
+.ds-frontdoor__cta {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  display: inline-flex;
+  padding: var(--spacing-xs);
+  border-radius: var(--corner-full);
+  background: var(--global-white);
+  color: var(--global-text-primary);
+  transition: box-shadow var(--motion-fast);
+}
+
+.ds-frontdoor__pattern {
+  position: absolute;
+  left: -36px;
+  bottom: -48px;
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+}
+
+/* Hero banner (Portfolio banner, Article 362:50350): smoke image under a violet gradient, padding 16, gap 12, radius 12; title 16/24 SemiBold white. */
+.ds-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xxl);
+  border-radius: var(--corner-xl);
+  overflow: hidden;
+  color: var(--global-white);
+  background-color: #0d225e;
+  background-image: linear-gradient(90deg, rgba(16, 6, 159, 0.35) 0%, rgba(16, 6, 159, 0.42) 40.753%, rgba(16, 6, 159, 0.63) 71.306%, rgba(16, 6, 159, 0.7) 100%), url("frontdoor-bg.webp");
+  background-size: cover, cover;
+  background-position: center, center 30%;
+}
+
+.ds-hero__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xxl);
+  flex-wrap: wrap;
+}
+
+.ds-hero__title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--global-white);
+}
+
+.ds-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xxl);
+  font-size: 11px;
+  line-height: 16px;
+  color: #f7f7f7;
+}
+
+/* Glass panel inside the hero: white 15%, blur 24, padding 12, radius 10, gap 12; the icon disc is a white 25% to 6% gradient. */
+.ds-glass {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  min-width: 0;
+  padding: var(--spacing-xl);
+  border-radius: var(--corner-lg);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(24px);
+  color: var(--global-white);
+}
+
+.ds-glass__disc {
+  display: inline-flex;
+  padding: var(--spacing-xs);
+  border-radius: var(--corner-full);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.06));
+}
+
+/* Quick links (896:27853): quick cards sit straight inside a white .ds-section, as grey tiles (no grey panel between: user, 17 Nov 2026).
+   Quick card: grey, radius 8, padding 12, 136 high, gold 16px icon, title 14/20 Medium, description 11/16 secondary; hover lifts. */
+.ds-quicklinks__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--tile-gap);
+}
+@media (max-width: 1200px) {
+  .ds-quicklinks__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .ds-quicklinks__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ds-quickcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  min-width: 0;
+  height: 136px;
+  padding: var(--spacing-xl);
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: var(--corner-md);
+  background: var(--global-surface-subtle);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow var(--motion-fast);
+}
+.ds-quickcard > :is(app-icon, svg.lucide) {
+  color: var(--secondary-icon-default);
+}
+.ds-quickcard:hover {
+  box-shadow: var(--shadow-primary);
+}
+.ds-quickcard:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-quickcard__title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--global-text-primary);
+}
+
+.ds-quickcard__desc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--global-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ds-quickcard__arrow {
+  position: absolute;
+  right: var(--spacing-xl);
+  bottom: var(--spacing-xl);
+  display: inline-flex;
+  color: var(--global-icon-subtle);
+}
+
+.ds-quickcard:hover .ds-quickcard__arrow {
+  color: var(--primary-text-default);
+}
+
+/* Front-door grid (gap: base rule, user 17 Nov 2026): always 5 columns so every module's cards keep one width; 3 at <=1200, 1 at <=700. */
+.ds-frontdoors {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--tile-gap);
+}
+@media (max-width: 1200px) {
+  .ds-frontdoors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .ds-frontdoors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ds-frontdoors .ds-frontdoor__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Landing layout (gap: base rule): main column + 328px right rail, 16px apart; the rail stacks under the main column at <=1100 and sticks while the page scrolls. */
+.ds-landing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 328px;
+  gap: var(--section-gap);
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .ds-landing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ds-landing__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  min-width: 0;
+}
+
+.ds-landing__rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  min-width: 0;
+  position: sticky;
+  top: 0;
+}
+@media (max-width: 1100px) {
+  .ds-landing__rail {
+    position: static;
+  }
+}
+
+/* DotZ briefing (AI elements 286:35292, adapted): inside an aside.ds-section; one .ds-brief group per feed on the AI gradient, holding white rows.
+   .ds-brief__head (12/16 Medium, 16px icon in the digest colour), .ds-brief__rows > .ds-brief__row (link or div), .ds-brief__icon, .ds-brief__none,
+   .ds-brief__item (a tip or quote paragraph) and .ds-brief__pager (row for a carousel pager). Named "DotZ briefing" in every module (user, 17 Nov 2026). */
+.ds-brief {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+  padding: var(--spacing-xl);
+  border-radius: var(--corner-lg);
+  background: var(--gradient-ai-digest);
+}
+
+.ds-brief__head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--global-text-primary);
+}
+.ds-brief__head :is(app-icon, svg.lucide) {
+  color: var(--digest-icon);
+}
+
+.ds-brief__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.ds-brief__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-radius: var(--corner-md);
+  background: var(--global-white);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-secondary);
+  text-decoration: none;
+  transition: box-shadow var(--motion-fast);
+}
+.ds-brief__row b {
+  font-weight: 600;
+  color: var(--ai-highlight-text);
+}
+
+a.ds-brief__row:hover {
+  box-shadow: var(--shadow-subtle);
+}
+
+a.ds-brief__row:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-brief__icon {
+  flex: 0 0 auto;
+  margin-top: var(--spacing-xxs);
+  color: var(--digest-icon);
+}
+
+.ds-brief__none, .ds-brief__item {
+  margin: 0;
+  padding: var(--spacing-md);
+  border-radius: var(--corner-md);
+  background: var(--global-white);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-tertiary);
+}
+
+.ds-brief__item {
+  min-height: 48px;
+  color: var(--global-text-secondary);
+}
+
+.ds-brief__pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xl);
+}
+
+/* KPI card (gap: base rule from DESIGN_TOKENS 4.4): title 14/20 Medium primary text, value 24/32 SemiBold (+ optional .ds-kpi__suffix 14 Medium tertiary),
+   caption 12/16 tertiary, delta 11/16 Medium in a status colour. White + 1px border-subtle on the canvas (no shadow); .ds-kpi--tile is the grey
+   tile inside a section. A link or button card lifts on hover; .on marks a selected filter card. .ds-kpis lays out a row (4, 2 at <=1100, 1 at <=600; cards 16 apart, tiles 12). */
+.ds-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--section-gap);
+}
+.ds-kpis:has(> .ds-kpi--tile) {
+  gap: var(--tile-gap);
+}
+@media (max-width: 1100px) {
+  .ds-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .ds-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ds-kpi {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-md);
+  min-width: 0;
+  padding: var(--panel-padding);
+  box-sizing: border-box;
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-xl);
+  background: var(--global-white);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.ds-kpi--tile {
+  padding: var(--spacing-xl);
+  border-color: transparent;
+  border-radius: var(--corner-lg);
+  background: var(--global-surface-subtle);
+}
+
+a.ds-kpi, button.ds-kpi {
+  cursor: pointer;
+  transition: box-shadow var(--motion-fast);
+}
+a.ds-kpi:hover, button.ds-kpi:hover {
+  box-shadow: var(--shadow-primary);
+}
+a.ds-kpi:focus-visible, button.ds-kpi:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-kpi.on {
+  border-color: var(--primary-border-default);
+  background: var(--primary-bg-subtle);
+}
+
+.ds-kpi__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  min-width: 0;
+}
+
+.ds-kpi__title {
+  margin: 0;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--global-text-primary);
+}
+
+.ds-kpi__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--corner-full);
+  background: var(--global-surface-subtle);
+  color: var(--secondary-icon-default);
+}
+
+.ds-kpi--tile .ds-kpi__icon {
+  background: var(--global-white);
+}
+
+.ds-kpi__value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--global-text-primary);
+}
+
+.ds-kpi__suffix {
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--global-text-tertiary);
+}
+
+.ds-kpi__caption {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-tertiary);
+}
+
+.ds-kpi__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--global-text-tertiary);
+}
+.ds-kpi__delta.good {
+  color: var(--success-text-default);
+}
+.ds-kpi__delta.bad {
+  color: var(--error-text-default);
+}
+.ds-kpi__delta.warn {
+  color: var(--warning-text-default);
+}
+
+/* Chart widget (907:28143, widgets in 362:50171): surface-subtle card, padding 12, radius 10, gap 8; title 14/20 SemiBold primary text;
+   white body, radius 8, padding 8. "View details" CTA: surface-raised pill, padding 4/4/4/12, gap 8, 12/16 Medium, with a primary-bg-bold
+   circle (padding 6) holding a 16px white arrow. */
+/* One white card per widget, chart directly inside (no grey frame around a white body: user, 17 Nov 2026; the file nests a white body in a grey card). */
+.ds-widget {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  min-width: 0;
+  padding: var(--panel-padding);
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-xl);
+  background: var(--global-white);
+  box-sizing: border-box;
+}
+
+.ds-widget__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  min-height: 36px;
+}
+
+.ds-widget__title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--global-text-primary);
+}
+
+.ds-widget__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+}
+
+/* Side nav, nestled (SDZ 521:86786): parent rows that open their children, children indented beside a 1px vertical line.
+   <nav class="ds-snav"> > <details class="ds-snav__group" name="<set>"> > <summary class="ds-snav__parent"> (label, .ds-snav__count, .ds-snav__chev)
+   + <div class="ds-snav__children"><div class="ds-snav__list"> .ds-snav__item (label, .ds-snav__count; .on = selected). One group open at a time. */
+.ds-snav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xxl) var(--spacing-xl) var(--spacing-xl);
+  border-radius: var(--corner-xl);
+  background: var(--global-surface-subtle);
+}
+
+.ds-snav__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.ds-snav__parent {
+  position: relative;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border-radius: var(--corner-full);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--global-text-secondary);
+  cursor: pointer;
+}
+
+.ds-snav__parent::-webkit-details-marker {
+  display: none;
+}
+
+.ds-snav__parent:hover {
+  background: var(--inverse-5);
+}
+
+.ds-snav__parent:focus-visible, .ds-snav__item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-snav__group[open] > .ds-snav__parent {
+  background: var(--global-surface-raised);
+}
+
+.ds-snav__group[open] > .ds-snav__parent::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--spacing-md));
+  top: var(--spacing-md);
+  width: 4px;
+  height: 20px;
+  border-radius: var(--corner-full);
+  background: var(--primary-border-strong);
+}
+
+/* Flat side nav (no children): each row is a parent-style item, a link or button with an optional 16px leading icon; .on = selected
+   (raised fill + blue bar), as the SDZ parent "selected" state. */
+.ds-snav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-lg);
+  border: 0;
+  border-radius: var(--corner-full);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--global-text-secondary);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ds-snav__link :is(app-icon, svg.lucide) {
+  flex: 0 0 auto;
+  color: var(--global-icon-default);
+}
+
+.ds-snav__link:hover {
+  background: var(--inverse-5);
+}
+
+.ds-snav__link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-snav__link.on {
+  background: var(--global-surface-raised);
+  color: var(--global-text-primary);
+}
+
+.ds-snav__link.on::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--spacing-md));
+  top: var(--spacing-md);
+  width: 4px;
+  height: 20px;
+  border-radius: var(--corner-full);
+  background: var(--primary-border-strong);
+}
+
+.ds-snav__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-snav__chev {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  color: var(--global-icon-default);
+  transition: transform var(--motion-fast);
+}
+
+.ds-snav__group[open] > .ds-snav__parent .ds-snav__chev {
+  transform: rotate(180deg);
+}
+
+.ds-snav__children {
+  display: flex;
+  gap: var(--spacing-md);
+  padding-left: var(--spacing-md);
+}
+
+.ds-snav__children::before {
+  content: "";
+  flex: 0 0 1px;
+  background: var(--global-border-subtle);
+}
+
+.ds-snav__list {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.ds-snav__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-radius: var(--corner-full);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-secondary);
+  text-decoration: none;
+}
+
+.ds-snav__item:hover {
+  background: var(--inverse-5);
+}
+
+.ds-snav__item.on {
+  background: var(--global-white);
+  color: var(--global-text-primary);
+}
+
+.ds-snav__count {
+  flex: 0 0 auto;
+  min-width: 16px;
+  text-align: center;
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 400;
+  color: var(--global-text-tertiary);
+}
+
+/* On the grey page canvas the frame is white (like the panels beside it) with a subtle border, and the selected child takes the grey fill instead of white. */
+.ds-snav--white {
+  background: var(--global-white);
+  border: 1px solid var(--global-border-subtle);
+}
+
+.ds-snav--white .ds-snav__item.on {
+  background: var(--global-surface-subtle);
+  font-weight: 500;
+}
+
+/* Closed parents read as rows too (light grey pill); the open one keeps the raised fill and the blue bar. */
+.ds-snav--white .ds-snav__parent {
+  background: var(--global-surface-subtle);
+}
+
+.ds-snav--white .ds-snav__parent:hover {
+  background: var(--global-surface-raised);
+}
+
+.ds-snav__none {
+  padding: var(--spacing-md);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-tertiary);
+}
+
+/* Gap: base rule (UI audit phase 2, 17 Nov 2026). Second line under a link label (inside .ds-snav__label), and a group label for flat menus. */
+.ds-snav__sub {
+  display: block;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--global-text-tertiary);
+}
+
+.ds-snav__heading {
+  margin: var(--spacing-md) 0 0;
+  padding: 0 var(--spacing-lg);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--global-text-tertiary);
+}
+
+.ds-snav__heading:first-child {
+  margin-top: 0;
+}
+
+/* Scrolling tab row (Gap: base rule): one line, scrolls sideways with no scrollbar instead of wrapping. Use on .ds-tabs or .ds-subtabs. */
+.ds-tabs--scroll {
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.ds-tabs--scroll::-webkit-scrollbar {
+  display: none;
+}
+.ds-tabs--scroll > * {
+  flex: 0 0 auto;
+}
+
+/* A scrolling secondary row clips overflow, which hid the selected underline (it overlaps the baseline by 1px): draw the baseline inside the row
+   and keep the tabs in it, so the gold underline paints over the baseline. */
+.ds-subtabs.ds-tabs--scroll {
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--global-border-subtle);
+}
+
+.ds-subtabs.ds-tabs--scroll > .ds-subtab {
+  margin-bottom: 0;
+}
+
+/* Page header (Gap: base rule, UI audit phase 2): 32px round back button with a 20px arrow, h1 20/24 SemiBold, optional 12/16 meta line,
+   actions on the right. <header class="ds-page-head"><a class="ds-page-head__back" aria-label="Back to <page>">…</a>
+   <h1 class="ds-page-head__title">…</h1><div class="ds-page-head__end">…</div></header> */
+.ds-page-head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.ds-page-head__back {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--corner-full);
+  background: transparent;
+  color: var(--global-text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--motion-fast);
+}
+.ds-page-head__back:hover {
+  background: var(--inverse-5);
+}
+.ds-page-head__back:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-page-head__title {
+  margin: 0;
+  min-width: 0;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--global-text-primary);
+}
+
+.ds-page-head__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxs);
+  min-width: 0;
+}
+
+.ds-page-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-xl);
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-tertiary);
+}
+.ds-page-head__meta b {
+  font-weight: 500;
+  color: var(--global-text-secondary);
+}
+
+.ds-page-head__end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+/* In-page "back to the list" text link (Gap: base rule): 12/16 Medium primary text with a 16px leading arrow. */
+.ds-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin: 0 0 var(--spacing-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--primary-text-default);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ds-back-link:hover {
+  text-decoration: underline;
+}
+.ds-back-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--corner-md);
+}
+
+/* Collapsible section (no SDZ accordion component: gap, DESIGN_TOKENS §7). <details class="ds-collapse" name="<set>"> (one open at a time per name) with a <summary> header holding the title, an optional count and a trailing .ds-collapse__chev chevron-down icon; the content follows in .ds-collapse__body. Combine with the section's own frame class (e.g. .panel). */
+.ds-collapse > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  cursor: pointer;
+  border-radius: var(--corner-md);
+}
+
+.ds-collapse > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ds-collapse > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-collapse__chev {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--corner-full);
+  color: var(--global-icon-default);
+  transition: transform var(--motion-fast);
+}
+
+.ds-collapse > summary:hover .ds-collapse__chev {
+  background: var(--inverse-5);
+}
+
+.ds-collapse:not([open]) .ds-collapse__chev {
+  transform: rotate(-90deg);
+}
+
+/* Closed: no gap is left for the hidden body, so the header sits centred in its frame. */
+details.ds-collapse:not([open]) {
+  row-gap: 0;
+}
+
+.ds-collapse__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tile-gap);
+}
+
+.ds-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-xl);
+  border: 0;
+  border-radius: var(--corner-full);
+  background: var(--global-surface-raised);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.12px;
+  color: var(--global-text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow var(--motion-fast);
+}
+.ds-cta-pill .ds-cta-pill__arrow {
+  display: inline-flex;
+  padding: var(--spacing-sm);
+  border-radius: var(--corner-full);
+  background: var(--primary-bg-bold);
+  color: var(--global-white);
+}
+.ds-cta-pill:hover {
+  box-shadow: var(--shadow-subtle);
+}
+.ds-cta-pill:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- Static chip (Chips & Filters 14:9, DESIGN_TOKENS §4.5) ----------
+   24px, padding 4/8, gap 4, 1px border, radius full, 11/16 Medium, 16px leading icon in the text colour.
+   One colour modifier from the design system set; --unfilled is Fill=false (border and text only); --sm is the small size. */
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  height: 24px;
+  box-sizing: border-box;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-full);
+  background: var(--inverse-5);
+  color: var(--global-text-tertiary);
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ds-chip :is(app-icon, svg.lucide) {
+  color: currentColor;
+}
+
+.ds-chip--green {
+  background: var(--success-bg-subtle);
+  border-color: var(--success-border-subtle);
+  color: var(--success-text-default);
+}
+
+.ds-chip--amber {
+  background: var(--warning-bg-subtle);
+  border-color: var(--warning-border-subtle);
+  color: var(--warning-text-default);
+}
+
+.ds-chip--red {
+  background: var(--error-bg-subtle);
+  border-color: var(--error-border-subtle);
+  color: var(--error-text-default);
+}
+
+.ds-chip--blue {
+  background: var(--primary-bg-subtle);
+  border-color: var(--primary-border-subtle);
+  color: var(--utility-primary-700);
+}
+
+.ds-chip--gold {
+  background: var(--secondary-bg-subtle);
+  border-color: var(--secondary-border-subtle);
+  color: var(--secondary-text-default);
+}
+
+.ds-chip--purple {
+  background: var(--utility-purple-50);
+  border-color: var(--utility-purple-200);
+  color: var(--utility-purple-700);
+}
+
+.ds-chip--violet {
+  background: var(--utility-violet-50);
+  border-color: var(--utility-violet-200);
+  color: var(--utility-violet-700);
+}
+
+.ds-chip--teal {
+  background: var(--utility-teal-50);
+  border-color: var(--utility-teal-200);
+  color: var(--utility-teal-600);
+}
+
+.ds-chip--orange {
+  background: var(--utility-orange-50);
+  border-color: var(--utility-orange-200);
+  color: var(--utility-orange-700);
+}
+
+.ds-chip--lime {
+  background: var(--utility-lime-50);
+  border-color: var(--utility-lime-200);
+  color: var(--utility-lime-700);
+}
+
+.ds-chip--pink {
+  background: var(--utility-pink-50);
+  border-color: var(--utility-pink-200);
+  color: var(--utility-pink-700);
+}
+
+.ds-chip--neutral {
+  background: var(--inverse-5);
+  border-color: var(--global-border-subtle);
+  color: var(--global-text-tertiary);
+}
+
+.ds-chip--disabled {
+  background: var(--global-surface-disabled);
+  border-color: var(--global-border-subtle);
+  color: var(--global-text-disabled);
+}
+
+.ds-chip--unfilled {
+  background: transparent;
+}
+
+.ds-chip--sm {
+  height: 20px;
+  padding: var(--spacing-xxs) var(--spacing-sm);
+  font-weight: 400;
+}
+
+/* ---------- Radio (Check boxes / radio buttons, Checkbox base Type=Radio, 642:10482–10595) ----------
+   16px circle: white with a 1px gray-300 ring; hover gold-50 fill and gold ring; checked gold-50 with a 6px gold dot;
+   focus a 4px raised-surface ring; disabled all #f5f5f5. Use as <label class="ds-radio"><input type="radio" />Label</label>
+   inside .ds-radio-group. */
+.ds-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs) var(--spacing-xl);
+}
+
+.ds-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--global-text-primary);
+  cursor: pointer;
+}
+
+.ds-radio > input[type=radio] {
+  appearance: none;
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--global-border-default);
+  border-radius: var(--corner-full);
+  background: var(--global-white);
+  cursor: pointer;
+  transition: background var(--motion-fast), border-color var(--motion-fast);
+}
+.ds-radio > input[type=radio]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--corner-full);
+  background: var(--secondary-icon-default);
+  transform: scale(0);
+  transition: transform var(--motion-fast);
+}
+.ds-radio > input[type=radio]:hover {
+  background: var(--secondary-bg-subtle);
+  border-color: var(--secondary-icon-default);
+}
+.ds-radio > input[type=radio]:checked {
+  background: var(--secondary-bg-subtle);
+  border-color: var(--secondary-icon-default);
+}
+.ds-radio > input[type=radio]:checked::before {
+  transform: scale(1);
+}
+.ds-radio > input[type=radio]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--global-surface-raised);
+}
+.ds-radio > input[type=radio]:disabled {
+  background: var(--global-bg-disabled);
+  border-color: var(--global-bg-disabled);
+  cursor: default;
+}
+.ds-radio > input[type=radio]:disabled::before {
+  background: var(--global-bg-disabled);
+}
+
+.ds-radio:has(> input:disabled) {
+  color: var(--global-text-disabled);
+  cursor: default;
+}
+
+/* ---------- Section separation (PMO Hub reference, 4 Nov 2026; DESIGN_TOKENS §3.1) ----------
+   Grey canvas → white bordered sections → grey sub-areas inside them. Use these instead of local panel styles. */
+.ds-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tile-gap);
+  min-width: 0;
+  padding: var(--panel-padding);
+  box-sizing: border-box;
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-xl);
+  background: var(--global-white);
+}
+
+.ds-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md) var(--tile-gap);
+  min-height: 32px;
+}
+
+.ds-section__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--global-text-primary);
+}
+.ds-section__title :is(app-icon, svg.lucide) {
+  color: var(--secondary-icon-default);
+}
+
+.ds-section__sub {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-tertiary);
+}
+
+/* A group inside a section (grey on white), or a white card inside a grey group. */
+.ds-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tile-gap);
+  min-width: 0;
+  padding: var(--spacing-xl);
+  box-sizing: border-box;
+  border-radius: var(--corner-lg);
+  background: var(--global-surface-subtle);
+}
+
+.ds-subsection > .ds-section {
+  border-color: transparent;
+}
+
+/* Key facts row (Project · Project manager · Raised on): grey tiles with an icon disc. */
+.ds-info-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--tile-gap);
+}
+
+.ds-info-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  min-width: 0;
+  padding: var(--spacing-xl);
+  border-radius: var(--corner-lg);
+  background: var(--global-surface-subtle);
+}
+
+.ds-info-tile__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--corner-full);
+  background: var(--global-white);
+  color: var(--secondary-icon-default);
+}
+
+.ds-info-tile__label {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-tertiary);
+}
+
+.ds-info-tile__value {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--global-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Info tiles straight on the grey canvas (no headless white section around them): each tile is a white card with the section border (user, 17 Nov 2026). */
+.ds-info-tiles--canvas > .ds-info-tile {
+  background: var(--global-white);
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-xl);
+}
+
+.ds-info-tiles--canvas > .ds-info-tile .ds-info-tile__icon {
+  background: var(--global-surface-subtle);
+}
+
+/* Banners: state first, next step second, optional right-hand meta (e.g. a deadline). */
+.ds-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl) var(--spacing-xxl);
+  border: 1px solid transparent;
+  border-radius: var(--corner-lg);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-secondary);
+}
+.ds-banner p {
+  margin: 0;
+}
+.ds-banner :is(app-icon, svg.lucide) {
+  flex: 0 0 auto;
+  margin-top: var(--spacing-xxs);
+}
+
+.ds-banner__copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxs);
+  min-width: 0;
+}
+
+.ds-banner__title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--global-text-primary);
+}
+
+.ds-banner__meta {
+  flex: 0 0 auto;
+}
+.ds-banner__meta b {
+  font-weight: 600;
+  color: var(--global-text-primary);
+}
+
+.ds-banner--gold {
+  background: var(--secondary-bg-subtle);
+}
+.ds-banner--gold :is(app-icon, svg.lucide) {
+  color: var(--secondary-icon-default);
+}
+
+.ds-banner--warning {
+  background: var(--warning-bg-subtle);
+  border-color: var(--warning-border-subtle);
+}
+.ds-banner--warning :is(app-icon, svg.lucide) {
+  color: var(--warning-text-default);
+}
+
+.ds-banner--info {
+  background: var(--primary-bg-subtle);
+  border-color: var(--primary-border-subtle);
+}
+.ds-banner--info :is(app-icon, svg.lucide) {
+  color: var(--primary-text-default);
+}
+
+.ds-banner--error {
+  background: var(--error-bg-subtle);
+  border-color: var(--error-border-subtle);
+}
+.ds-banner--error :is(app-icon, svg.lucide) {
+  color: var(--error-text-default);
+}
+
+/* Table: grey pill header row with short column dividers, thin row lines. */
+.ds-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-secondary);
+}
+
+.ds-table thead th {
+  position: relative;
+  height: 36px;
+  padding: 0 var(--spacing-xl);
+  background: var(--global-surface-subtle);
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--global-text-primary);
+  border: 0;
+}
+
+.ds-table thead th:first-child {
+  border-radius: var(--corner-full) 0 0 var(--corner-full);
+}
+
+.ds-table thead th:last-child {
+  border-radius: 0 var(--corner-full) var(--corner-full) 0;
+}
+
+.ds-table thead th + th::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 14px;
+  transform: translateY(-50%);
+  background: var(--global-border-default);
+}
+
+.ds-table tbody td {
+  padding: var(--spacing-xl);
+  border-bottom: 1px solid var(--global-border-subtle);
+  vertical-align: middle;
+}
+
+.ds-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Table extras (§4.11): sortable header buttons, clickable rows, right-aligned end column (actions). Shared by .ds-table and PMO's table.t. */
+:is(.ds-table, table.t) th .sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:is(.ds-table, table.t) th .sort:hover {
+  color: var(--global-text-primary);
+}
+:is(.ds-table, table.t) th .sort:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--corner-md);
+}
+
+:is(.ds-table, table.t) tbody tr.clickable {
+  cursor: pointer;
+}
+:is(.ds-table, table.t) tbody tr.clickable:hover td {
+  background: var(--global-surface-subtle);
+}
+
+:is(.ds-table, table.t) .end {
+  text-align: right;
+}
+
+:is(.ds-table, table.t) tbody tr.clickable:focus-visible {
+  outline: 2px solid var(--primary-border-default);
+  outline-offset: -2px;
+}
+
+/* Number and centred columns; selected row (the record open in a side panel). */
+.ds-table :is(th, td).num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ds-table :is(th, td).center {
+  text-align: center;
+}
+
+.ds-table tbody tr:is(.sel, .on) td {
+  background: var(--primary-bg-subtle);
+}
+
+/* ---------- Shared controls: buttons (§4.6), fields and search (§4.7), filter and interactive chips (§4.5), toolbar, menu, empty state ----------
+   One copy for every module (UI audit phases 1 and 4, 17 Nov 2026). Global: Strategy & Horizon Scanning was converted in phase 4, so the
+   :where(.ds-scope) wrapper is gone. Pages use these classes and never redefine them (DESIGN_SYSTEM.md, Locked classes). */
+/* Secondary md: 32 high, padding 8/12, 12/16 Medium, 16px icon, no border. --white only on grey surfaces. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  height: 32px;
+  box-sizing: border-box;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border: 0;
+  border-radius: var(--corner-full);
+  background: var(--global-surface-subtle);
+  color: var(--global-text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  background: var(--global-surface-raised);
+}
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.btn:disabled, .btn[aria-disabled=true] {
+  background: var(--global-surface-disabled);
+  color: var(--global-text-disabled);
+  cursor: default;
+}
+
+.btn--sm {
+  height: 24px;
+  padding: var(--spacing-xs) var(--spacing-xl);
+  font-size: 11px;
+}
+
+.btn--white {
+  background: var(--global-white);
+}
+.btn--white:hover:not(:disabled) {
+  background: var(--inverse-5);
+}
+
+.btn--ghost {
+  background: transparent;
+}
+.btn--ghost:hover:not(:disabled) {
+  background: var(--inverse-5);
+}
+.btn--ghost:disabled {
+  background: transparent;
+}
+
+/* Destructive and confirming decisions keep the secondary shape and take the status text colour (labels carry the meaning). */
+.btn--danger {
+  color: var(--error-text-default);
+}
+
+.btn--success {
+  color: var(--success-text-default);
+}
+
+/* Primary CTA sm: pill primary-bg-subtle, padding 4/4/4/12, gap 8, 12/16 Medium, trailing 24px primary-bg-bold circle with a white 16px icon. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  height: 32px;
+  box-sizing: border-box;
+  padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-xl);
+  border: 0;
+  border-radius: var(--corner-full);
+  background: var(--primary-bg-subtle);
+  color: var(--global-text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cta .cta__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--corner-full);
+  background: var(--primary-bg-bold);
+  color: var(--global-white);
+}
+.cta:hover:not(:disabled) {
+  background: var(--primary-bg-raised);
+}
+.cta:hover:not(:disabled) .cta__icon {
+  background: var(--utility-primary-600);
+}
+.cta:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.cta:disabled {
+  background: var(--global-surface-disabled);
+  color: var(--global-text-disabled);
+  cursor: default;
+}
+.cta:disabled .cta__icon {
+  background: var(--global-text-disabled);
+}
+
+.cta--lg {
+  height: 40px;
+  padding-left: var(--spacing-xxl);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.cta--lg .cta__icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* Icon-only button: 28 round. --filled on white surfaces. */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-full);
+  background: transparent;
+  color: var(--global-icon-default);
+  text-decoration: none;
+  cursor: pointer;
+}
+.icon-btn:hover:not(:disabled) {
+  background: var(--inverse-5);
+}
+.icon-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.icon-btn:disabled, .icon-btn[aria-disabled=true] {
+  color: var(--global-text-disabled);
+  cursor: default;
+  background: transparent;
+}
+
+.icon-btn--filled {
+  background: var(--global-surface-subtle);
+}
+.icon-btn--filled:hover:not(:disabled) {
+  background: var(--global-surface-raised);
+}
+
+/* Fields: label 12/16 Medium (required marker <b>*</b>), field 44 pill, hint 11/16 tertiary, error 11/16 error. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+}
+.field.wide {
+  grid-column: 1/-1;
+}
+
+.field__label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--global-text-secondary);
+}
+.field__label b {
+  color: var(--error-text-default);
+  font-weight: 500;
+}
+
+.field__hint {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--global-text-tertiary);
+}
+
+.field__error {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--error-text-default);
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  padding: var(--spacing-xl);
+  border: 1px solid var(--global-border-default);
+  border-radius: var(--corner-full);
+  background-color: var(--global-white);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--global-text-secondary);
+}
+.input::placeholder {
+  color: var(--global-text-disabled);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--primary-border-default);
+  box-shadow: var(--focus-ring);
+}
+.input[aria-invalid=true] {
+  border-color: var(--error-text-default);
+}
+.input:disabled, .input[readonly] {
+  background-color: var(--global-surface-subtle);
+  border-color: var(--global-border-subtle);
+  color: var(--global-text-tertiary);
+}
+
+.input--sm {
+  height: 32px;
+  padding: var(--spacing-sm) var(--spacing-xl);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+textarea.input {
+  height: auto;
+  min-height: 88px;
+  border-radius: var(--corner-xl);
+  resize: vertical;
+}
+
+/* Search (dropdown search): 36 pill, border-subtle, leading 16px search icon; the input sits inside the pill (room for a clear button). */
+.search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-width: 200px;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 var(--spacing-xl);
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-full);
+  background: var(--global-white);
+  color: var(--global-icon-subtle);
+}
+.search:focus-within {
+  border-color: var(--primary-border-default);
+  box-shadow: var(--focus-ring);
+}
+.search :is(app-icon, svg.lucide) {
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-primary);
+}
+.search input::placeholder {
+  color: var(--global-text-tertiary);
+}
+
+/* Filter chip select (§4.5 filter chip): 32 high pill on surface-subtle. */
+.filter {
+  height: 32px;
+  box-sizing: border-box;
+  max-width: 260px;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-full);
+  background-color: var(--global-surface-subtle);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--global-text-secondary);
+  cursor: pointer;
+}
+.filter:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Interactive chip (§4.5): 24 high, 12/16 Medium, secondary-bg-subtle; selected secondary-bg-bold white. */
+.ichips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.ichip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  height: 24px;
+  box-sizing: border-box;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: 0;
+  border-radius: var(--corner-full);
+  background: var(--secondary-bg-subtle);
+  color: var(--global-text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ichip:hover {
+  box-shadow: inset 0 0 0 100px var(--inverse-5);
+}
+.ichip.on, .ichip.selected, .ichip[aria-pressed=true] {
+  background: var(--secondary-bg-bold);
+  color: var(--global-white);
+}
+.ichip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Interactive chip built on a radio or checkbox label: the input is visually hidden, the label shows its state. */
+.ichip:has(> input) {
+  position: relative;
+  cursor: pointer;
+}
+.ichip:has(> input) > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.ichip:has(> input):has(> input:checked) {
+  background: var(--secondary-bg-bold);
+  color: var(--global-white);
+}
+.ichip:has(> input):has(> input:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+/* Removable chip (Gap: base rule, 17 Nov 2026): an interactive chip with a trailing remove control. As a whole button (clears a filter)
+   it carries a trailing 12px x icon; as a label it holds a .ichip__x button (20px round, hover inverse-5). */
+.ichip--remove {
+  padding-right: var(--spacing-xxs);
+}
+
+.ichip__x {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-full);
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+}
+.ichip__x:hover {
+  background: var(--inverse-5);
+}
+.ichip__x:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Toolbar above a table or list: filters on the left, actions on the right (Add / Create CTA last). */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tile-gap);
+  min-width: 0;
+}
+
+.toolbar__start, .toolbar__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-width: 0;
+}
+
+.toolbar__end {
+  margin-left: auto;
+}
+
+.toolbar__label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--global-text-secondary);
+}
+
+/* Popover menu (dropdown menu panel): white, border subtle, radius 10, padding 8, shadow primary. Built on <details>. */
+.menu {
+  position: relative;
+  display: inline-block;
+}
+.menu > summary {
+  list-style: none;
+}
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+.menu .menu__panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--spacing-md));
+  z-index: 30;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxs);
+  padding: var(--spacing-md);
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-lg);
+  background: var(--global-white);
+  box-shadow: var(--shadow-primary);
+}
+.menu .menu__panel--left {
+  right: auto;
+  left: 0;
+}
+.menu .menu__title {
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--global-text-tertiary);
+}
+.menu .menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-height: 36px;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border: 0;
+  border-radius: var(--corner-full);
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-primary);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.menu .menu__item:hover {
+  background: var(--inverse-5);
+}
+.menu .menu__item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.menu .menu__item.danger {
+  color: var(--error-text-default);
+}
+.menu .menu__item:disabled {
+  color: var(--global-text-disabled);
+  cursor: default;
+  background: transparent;
+}
+
+/* Empty state: icon, title, one short line. --inline is a one-line note (no icon), and centred when it is a table cell. */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-5xl) var(--spacing-xxl);
+  text-align: center;
+  color: var(--global-text-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+}
+.empty :is(app-icon, svg.lucide) {
+  color: var(--global-icon-light);
+}
+.empty p {
+  margin: 0;
+}
+
+.empty__title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--global-text-primary);
+}
+
+.empty__text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-tertiary);
+}
+
+.empty--inline {
+  display: block;
+  padding: var(--spacing-md);
+  text-align: left;
+}
+
+td:is(.empty, .empty--inline) {
+  display: table-cell;
+  padding: var(--spacing-4xl) var(--spacing-md);
+  text-align: center;
+}
+
+/* Toolbar control height (Gap: base rule, user 17 Nov 2026): every control in a toolbar or header row is 36px, the same as the
+   search and the toggle, so the row lines up. Rows inside tables keep their compact sizes. */
+.filter {
+  height: 36px;
+}
+
+:is(.toolbar, .toolbar__start, .toolbar__end, .tools, .card-head, .panel__head, .ds-section__head, .ds-widget__head, .ds-page-head__end, .head-row, .filters) :is(.btn:not(.btn--sm), .cta, .ichip) {
+  height: 36px;
+}
+
+:is(.toolbar, .toolbar__start, .toolbar__end, .tools, .card-head, .panel__head, .ds-section__head, .ds-widget__head, .ds-page-head__end, .head-row, .filters) .icon-btn--filled {
+  width: 36px;
+  height: 36px;
+}
+
+/* Tab frame (Gap: base rule, user 17 Nov 2026): secondary tabs sit at the top INSIDE the white frame they switch, never on the grey canvas.
+   One .ds-section look; white sections rendered inside it go flat (no border, padding or fill) and are split by a 1px divider, so there is no box in a box.
+   Drawers and modals inside keep their own cards. */
+.ds-tabframe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  min-width: 0;
+  padding: var(--panel-padding);
+  box-sizing: border-box;
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-xl);
+  background: var(--global-white);
+}
+
+/* White cards rendered inside the frame (sections, PMO panels, register cards) go flat; drawers and modals keep theirs. */
+.ds-tabframe :is(.ds-section, .panel, .rg-card):not([role=dialog]):not(:is([role=dialog], app-bp-modal) *) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ds-tabframe :is(.ds-section, .panel, .rg-card):not([role=dialog]):not(:is([role=dialog], app-bp-modal) *) + :is(.ds-section, .panel, .rg-card) {
+  padding-top: var(--section-gap);
+  border-top: 1px solid var(--global-border-subtle);
+}
+
+/* Strategy & Horizon Scanning page cards (.card) switched by the tabs go flat the same way. */
+.ds-tabframe > :is(section, div).card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ds-tabframe > :is(section, div).card + .card {
+  padding-top: var(--section-gap);
+  border-top: 1px solid var(--global-border-subtle);
+}
+
+/* A white side menu inside the frame becomes a plain menu with a divider on its right. */
+.ds-tabframe .ds-snav--white {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--global-border-subtle);
+  border-radius: 0;
+  padding-left: 0;
+}

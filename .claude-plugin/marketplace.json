@@ -1,0 +1,13 @@
+{
+  "name": "gravityone",
+  "owner": { "name": "GravityONE" },
+  "metadata": { "description": "GravityONE's shared Claude plugins: design systems, templates and skills." },
+  "plugins": [
+    {
+      "name": "gravityone-design",
+      "source": "./plugins/gravityone-design",
+      "description": "Asks whether interactive work is for SDZ, then applies the SDZ design system (tokens, components, starter page).",
+      "version": "0.1.0"
+    }
+  ]
+}

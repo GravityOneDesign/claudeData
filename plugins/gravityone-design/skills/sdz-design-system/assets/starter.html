@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDZ prototype starter</title>
+  <!-- SDZ design system: DM Sans + the shared sdz.css (tokens and .ds-* components). Keep both. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sdz.css">
+  <style>
+    /* Page layout only, with layout tokens. Components come from sdz.css; never restyle them here. */
+    body { background: var(--global-bg-subtle); margin: 0; }
+    main { padding: var(--section-gap) var(--page-gutter); display: grid; gap: var(--section-gap); max-width: 1392px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="ds-page-head">
+      <h1 class="ds-page-head__title">Portfolio overview</h1>
+      <span class="ds-page-head__end">
+        <button type="button" class="btn btn--white btn--sm"><i data-lucide="download"></i>Export</button>
+      </span>
+    </header>
+
+    <nav class="ds-tabs" aria-label="Areas">
+      <a class="ds-tab active" href="#" aria-current="page"><i data-lucide="layout-dashboard"></i>Overview</a>
+      <a class="ds-tab" href="#"><i data-lucide="folder-kanban"></i>Projects</a>
+      <a class="ds-tab" href="#"><i data-lucide="shield-alert"></i>Risks</a>
+    </nav>
+
+    <div class="ds-kpis">
+      <article class="ds-kpi">
+        <div class="ds-kpi__head"><h3 class="ds-kpi__title">Projects on track</h3></div>
+        <p class="ds-kpi__value">18<span class="ds-kpi__suffix">/24</span></p>
+        <p class="ds-kpi__caption">Active projects this quarter</p>
+      </article>
+      <article class="ds-kpi">
+        <div class="ds-kpi__head"><h3 class="ds-kpi__title">Budget spent</h3></div>
+        <p class="ds-kpi__value">41%<span class="ds-kpi__suffix">/52%</span></p>
+        <p class="ds-kpi__caption">Against planned spend</p>
+      </article>
+      <article class="ds-kpi">
+        <div class="ds-kpi__head"><h3 class="ds-kpi__title">Open risks</h3></div>
+        <p class="ds-kpi__value">7</p>
+        <p class="ds-kpi__caption">2 rated high</p>
+      </article>
+      <article class="ds-kpi">
+        <div class="ds-kpi__head"><h3 class="ds-kpi__title">Milestones due</h3></div>
+        <p class="ds-kpi__value">5</p>
+        <p class="ds-kpi__caption">In the next 30 days</p>
+      </article>
+    </div>
+
+    <section class="ds-section">
+      <div class="ds-section__head"><div>
+        <h2 class="ds-section__title"><i data-lucide="list-checks"></i>Projects</h2>
+        <p class="ds-section__sub">Every active project and its status</p>
+      </div></div>
+      <div class="toolbar">
+        <div class="toolbar__start">
+          <label class="search"><i data-lucide="search"></i><input type="search" placeholder="Search projects" aria-label="Search projects"></label>
+          <div class="ds-toggle" role="radiogroup" aria-label="Show">
+            <label><input type="radio" name="show" checked><span>All</span></label>
+            <label><input type="radio" name="show"><span>Off track</span></label>
+          </div>
+        </div>
+        <div class="toolbar__end">
+          <button type="button" class="cta">Add project<span class="cta__icon"><i data-lucide="plus"></i></span></button>
+        </div>
+      </div>
+      <table class="ds-table">
+        <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Digital service front door</td><td>Alex Rivera</td><td><span class="ds-chip ds-chip--green">On track</span></td></tr>
+          <tr><td>Records system upgrade</td><td>Sam Lee</td><td><span class="ds-chip ds-chip--amber">Alert</span></td></tr>
+          <tr><td>Regional office consolidation</td><td>Priya Nair</td><td><span class="ds-chip ds-chip--red">Off track</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <!-- Icons: Lucide, the set the SDZ file uses. 16px default, 20px in headers. -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>lucide.createIcons({ attrs: { width: 16, height: 16, 'stroke-width': 2 } });</script>
+</body>
+</html>
