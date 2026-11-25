@@ -124,11 +124,31 @@ Every gap component follows these unless its entry says otherwise:
 | Alert / banner | SDZ | 589:3255 | `.ds-banner` (`--info`, `--warning`, `--error`, `--gold`; `__copy`, `__title`, `__meta`); Colored style: the initiative approval bar | State, then next step. Migrating: local banners (initiative `.approval`) |
 | Toast | SDZ | 636:9691 | `ToastService` | Short confirmations |
 
+### Filters
+
+From the Figma page Filter Components (`1325:61311`, added to the file in Nov 2026). Shared classes in `styles.scss` (Filters block); specs in DESIGN_TOKENS §4.13. Not used by app screens yet: existing filter UIs keep `.filter`, `.ichip` and the drawers until they are moved over.
+
+| Component | Status | Figma | Implementation | Rule |
+|---|---|---|---|---|
+| Filter trigger | SDZ | 1376:66724 | `.ds-filter-trigger` (`.on` or `aria-expanded="true"` when open or applied) with a `.ds-count-badge` | The button that opens a popover filter or a filter drawer |
+| Count badge | SDZ | 487:85347 | `.ds-count-badge` | Counts in filter triggers, options, sections and toggle tabs |
+| Clear action | SDZ | Other CTA 373:49631 | `.ds-clear` | "Clear" on a filter group, "Clear all" in a drawer or popover header; shown only when something is applied |
+| Side drawer filter | SDZ | 1325:61332, header 1352:63216, footer 1352:63284 | `.ds-filter-drawer`, `__head`, `__title`, `__icon`, `__body`, `__foot`, `__actions` | Many filters at once (registers, workspaces). Header: list-filter icon tile, "Filters", a `ds-chip--blue ds-chip--sm` "N applied" chip, `.ds-clear` "Clear all", close `.icon-btn--filled`. Footer: Reset (`.btn--ghost` with rotate-ccw), Cancel (`.btn`), "Show N results" (`.cta` with save icon) |
+| Filter group | SDZ | Demo frames 1354:63345 to 1375:65311 | `<details class="ds-filter-group">` with a `summary` (`__title`, optional `.ds-clear`, `__chev`) and `__body` | One white card per filter inside the drawer body; several may be open |
+| Option row and checkbox | SDZ | 1359:64196, Checkbox base 642:10541 | `.ds-filter-options`, `label.ds-filter-option` with `input.ds-check`, `.ds-filter-option__label`, `.ds-count-badge` | Checkbox select and owner select (avatar or status chip after the checkbox) |
+| Switch | SDZ | Toggle 475:20620 | `label.ds-switch-row` with a `span` and `input.ds-switch` | Boolean filters ("My items only", "Include archived") |
+| Text toggle (primary) | SDZ | 1354:63345 | `.ds-toggle.ds-toggle--primary` | Yes / No style filters: selected segment blue with white text |
+| Chips multi selection, date presets | SDZ | 1356:63601, 1356:63673 | `.ichips` / `.ichip` (+ `.ds-count-badge` inside) | Few options picked by tapping |
+| Dropdown multiselect | SDZ | 1355:63443 | `app-select` or `.input` with the picks below as `.ichip.ichip--remove` | Many options; picks shown as removable chips |
+| Range slider | SDZ | 1358:63964 | `.ds-range` holding two `input[type=range]`; script sets `--from` / `--to` | Number ranges, with `.ds-range-fields` under it |
+| From / to fields | SDZ | 1356:63697, 1358:63971 | `.ds-range-fields` (two labels), `.input` for dates, `.ds-input-group` + `__prefix` for a unit | Date and number ranges |
+| Popover multi-filter | SDZ | 1376:66314 | `.ds-filter-popover`, `__head`, `__body`, `__nav`, `__section`, `__main`, `__list`, `__foot` | A few filters from a toolbar: `.ds-toggle` tabs in the head, sections left, search and options right, "N of M selected" + `.ds-clear` in the foot |
+
 ## Locked classes
 
 Shared classes that page styles must not redefine (use them, or add a modifier here). `tools/ds-check` flags a page stylesheet or component `styles` that starts a rule with one of these. A deliberate local adjustment needs a `/* ds-ok: <reason> */` comment on the line before it.
 
-`.ds-tabs` `.ds-tab` `.ds-subtabs` `.ds-subtab` `.ds-toggle` `.ds-snav` `.ds-snav__link` `.ds-snav__item` `.ds-snav__parent` `.ds-page-head` `.ds-page-head__back` `.ds-page-head__title` `.ds-collapse` `.ds-section` `.ds-section__title` `.ds-section__sub` `.ds-subsection` `.ds-widget` `.ds-frontdoor` `.ds-frontdoors` `.ds-landing` `.ds-brief` `.ds-kpi` `.ds-kpis` `.ds-quickcard` `.ds-chip` `.ds-table` `.ds-hero` `.ds-info-tile` `.btn` `.cta` `.cta__icon` `.icon-btn` `.input` `.field` `.field__label` `.search` `.empty` `.empty__title` `.side-nav` `.side-nav__item`
+`.ds-filter-drawer` `.ds-filter-group` `.ds-filter-option` `.ds-filter-popover` `.ds-filter-trigger` `.ds-check` `.ds-switch` `.ds-range` `.ds-tabs` `.ds-tab` `.ds-subtabs` `.ds-subtab` `.ds-toggle` `.ds-snav` `.ds-snav__link` `.ds-snav__item` `.ds-snav__parent` `.ds-page-head` `.ds-page-head__back` `.ds-page-head__title` `.ds-collapse` `.ds-section` `.ds-section__title` `.ds-section__sub` `.ds-subsection` `.ds-widget` `.ds-frontdoor` `.ds-frontdoors` `.ds-landing` `.ds-brief` `.ds-kpi` `.ds-kpis` `.ds-quickcard` `.ds-chip` `.ds-table` `.ds-hero` `.ds-info-tile` `.btn` `.cta` `.cta__icon` `.icon-btn` `.input` `.field` `.field__label` `.search` `.empty` `.empty__title` `.side-nav` `.side-nav__item`
 
 ## Check
 
@@ -150,6 +170,7 @@ Existing violations are recorded in `tools/ds-check/baseline.json`; the check fa
 
 | Date | Change |
 |---|---|
+| 2026-11-25 | Filters: the new Figma page Filter Components (1325:61311) registered and built as shared classes (`.ds-filter-trigger`, `.ds-count-badge`, `.ds-clear`, `.ds-filter-drawer`, `.ds-filter-group`, `.ds-filter-option`, `.ds-check`, `.ds-switch`, `.ds-toggle--primary`, `.ds-range`, `.ds-range-fields`, `.ds-input-group`, `.ds-filter-popover`) and the `--shadow-side-drawer` token. App screens not moved over yet. Packaged for prototypes in the claudeData repo (user). |
 | 2026-11-17 | Scrolling secondary tab rows (`.ds-subtabs.ds-tabs--scroll`) draw their baseline inside the row, so the selected gold underline is no longer clipped by the row's overflow (user). |
 | 2026-11-17 | Secondary tabs placement rule: they sit at the top inside the white frame they switch, never on the grey canvas (user). New `.ds-tabframe` (Gap: base rule) and ds-check rule DS7. Moved inside a frame: Governance & Risks registers, Planning & Performance workspace, PMO Performance Tracker, Resource and Change impact views, program plan pages, KPI Configuration, trend brief. The sweep missed it because the registry named the component but not where it sits, and ds-check only checked class names. |
 | 2026-11-17 | Toolbar and header-row controls all 36px (filter select, app-select, buttons, CTA, filled icon buttons, filter chips) to line up with search and toggles (user). |

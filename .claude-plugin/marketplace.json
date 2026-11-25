@@ -7,7 +7,7 @@
       "name": "gravityone-design",
       "source": "./plugins/gravityone-design",
       "description": "Asks whether interactive work is for SDZ, then applies the SDZ design system (tokens, components, starter page).",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

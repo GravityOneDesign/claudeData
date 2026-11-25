@@ -13,6 +13,7 @@ The SDZ Figma file is the source of truth: https://www.figma.com/design/GOoqbxrN
 |---|---|
 | `assets/sdz.css` | The whole system as CSS: every token and every shared `.ds-*` component. Link it; don't copy parts of it. |
 | `assets/starter.html` | A working page (header, tabs, KPI cards, section, toolbar, table, chips, CTA). Start every prototype from it. |
+| `assets/filters.html` | Working filters: the side drawer filter (toggles, switches, chips, checkbox list, date and number ranges) and the popover multi-filter with its trigger. Copy the markup for any filter UI. |
 | `assets/background-pattern.png`, `frontdoor-bg.webp`, `patterns/`, `sdz-logo-main-white.svg` | Images the CSS and shell use (shell background, hero banner, front-door card patterns, logo). |
 | `references/registry.md` | Every allowed component, its Figma node, its class names and when to use it. Read before building a screen. |
 | `references/tokens.md` | Exact token values and component specs (sizes, states, colours) from Figma. |
@@ -34,6 +35,7 @@ The SDZ Figma file is the source of truth: https://www.figma.com/design/GOoqbxrN
 - **Tabs:** primary tabs (`.ds-tabs`) first, then secondary tabs (`.ds-subtabs`, at the top inside the white frame they switch), then toggles (`.ds-toggle`). The first tab row on a page is always primary.
 - **Buttons:** every primary action (Save, Create, Add, Done) is the Primary CTA `.cta` with a trailing `.cta__icon` (plus to add, check to save), at the right end of the toolbar. `.btn` is for Cancel, export, filters and menus.
 - **Toolbar controls** are all 36px tall. Form inputs 44. Icon buttons 28. Icons 16 (20 in headers).
+- **Filters:** a few filters from a toolbar = `.ds-filter-trigger` opening a `.ds-filter-popover`; many filters = a `.ds-filter-drawer` with one `.ds-filter-group` card each. Build them from `filters.html`; the registry's Filters table says which control fits which filter.
 - **Status colours** (red, amber, green) are for status only: Off track, Alert, On track. Categories use the utility hues (blue, purple, violet, teal and so on). Plain labels are neutral unfilled chips.
 - **Copy:** sentence case; sub-lines under titles are one short phrase with no full stop.
 - **Accessibility:** native elements first (`button`, `details`, `table`), visible focus (`--focus-ring`), the right `aria-*` state.

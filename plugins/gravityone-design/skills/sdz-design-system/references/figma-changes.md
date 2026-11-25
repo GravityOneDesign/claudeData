@@ -13,13 +13,12 @@ Checked 25 Nov 2026 against the SDZ Figma file (`GOoqbxrNv9TxD8dmxoZ7O5`). `toke
 | What | In Figma now | Status in this package |
 |---|---|---|
 | Visual Direction page | Renamed "Visual Direction (For testing only)" (`285:35266`) | Don't take styles from it |
-| Filter Components page | New page (`1325:61311`): triggers and applied filters, filter controls (search, dropdowns, tree select, date and number ranges, toggles), containers, side drawer filter, popover multi-filter | **Not packaged yet.** For filters, read this page in Figma first; until it's in the registry, treat any new filter pattern as a gap |
+| Filter Components page | New page (`1325:61311`): side drawer filter, popover multi-filter, and a working area of filter patterns | **Packaged 25 Nov 2026:** registry "Filters", tokens §4.13, `sdz.css` `.ds-filter-*` classes, `assets/filters.html`. The working area on the left of the page ("Filter patterns", `1337:62370`: tree select, applied-filter bars, other containers) is not packaged; treat those as gaps |
 | Color UI rules | New frame on Colors (`1219:40409`) | Added as `color-rules.md` |
 | Type style names | Sizes moved up one name: Text lg = 14/20, Text xl = 16/24, Text xxl = 18/28 (16/24 tracking -0.08, 18/28 tracking -0.09) | Sizes are unchanged, only names. `tokens.md` §2 still uses the old names (Text md = 14/20, Text lg = 16/24, Text xl = 18/28) |
-| Shadow side drawer | New effect: `-4px 0 8px` Inverse 10% | Not in `sdz.css` yet; side drawers use the `--drawer-*` tokens |
+| Shadow side drawer | New effect: `-4px 0 8px` Inverse 10% | `--shadow-side-drawer`, used by `.ds-filter-drawer`. Other drawers keep the `--drawer-*` tokens |
 
 ## To do (in the SDZ Control Tower repo, then re-package)
 
-- Register the Filter Components page in `DESIGN_SYSTEM.md` and build its shared classes.
 - Rename the type styles in `DESIGN_TOKENS.md` §2 to the new Figma names.
-- Add `--shadow-side-drawer` and decide whether drawers use it.
+- Package the "Filter patterns" working area once it's final.

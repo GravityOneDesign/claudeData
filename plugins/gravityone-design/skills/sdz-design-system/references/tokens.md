@@ -761,6 +761,41 @@ The pages for all three (15:14, 15:16, 15:34) are **empty** in Figma.
 
 ---
 
+### 4.13 Filters (page Filter Components 1325:61311, read 25 Nov 2026)
+
+Classes in DESIGN_SYSTEM.md "Filters". Values read with the Figma MCP (design context of each frame).
+
+**Side drawer filter**
+- Panel 480 wide, white. New effect "Shadow side drawer": `-4px 0 8px 0` Inverse 10% (`--shadow-side-drawer`).
+- Header (1352:63216, 3 variants): padding 16, gap 12, 1px border-subtle bottom. 32px white icon tile (padding 8, radius 8, `--shadow-icon-tile`, 16px `list-filter` in primary). Title "Filters" 18/28 SemiBold, tracking -0.09. Applied chip: blue static chip ("3 applied", 11/16 Medium utility primary 700). "Clear all" 11/16 Medium error text. Close: 28px surface-subtle disc, padding 6, 16px `x`.
+- Body: grey (`--global-bg-subtle`), padding 12, cards 8 apart.
+- Footer (1352:63284, 2 variants): padding 16, 1px border-subtle top. Left: Reset, 14/20 Medium text-secondary with 16px `rotate-ccw`, padding 8/16, no fill. Right, 12 apart: Cancel (secondary, surface-subtle, padding 8/16, 14/20 Medium) and the Primary CTA "Show 128 results" (12/16 SemiBold, 28px blue circle with a 16px `save` icon). Variant 2 drops Reset.
+
+**Filter group card** (Demo frames): white, radius 12, padding 12, gap 12. Header row gap 12: title 16/24 SemiBold tracking -0.08; optional "Clear" 11/16 Medium error text; 24px chevron disc (surface-subtle, padding 4, 16px `chevron-up` open, `chevron-down` closed).
+
+**Controls inside a group**
+| Control | Spec |
+|---|---|
+| Text toggle | Toggle group bg-subtle, padding 4, pill; segments min 48, padding 4/12, 12/16 Medium; selected `--primary-bg-bold`, white text |
+| Dropdown single select | `.input`: 44 high, padding 12, pill, 1px border-default, 20px leading icon, 14/20 Regular text-secondary, 16px `chevron-down` |
+| Chips multi selection | Interactive chips 24 high, padding 4/4/4/8, 12/16 Medium; default secondary-bg-subtle + white count badge; selected secondary-bg-bold, white text, count on subtle 15% |
+| Boolean toggle | Rows 12 apart: 14/20 Regular text-primary label, switch 52×32 pill. On: primary-bg-bold, padding 4, 24px white knob. Off: gray-100, 2px border-default, padding 8, 16px icon-light knob |
+| Dropdown multiselect | `.input` then removable interactive chips (secondary-bg-subtle, 12/16 Medium text-secondary, 16px `x`), wrapping 8 apart |
+| Checkbox select | Rows: pill, padding 10/8/10/10, gap 8. Checkbox 20, radius 6: unchecked white with gray-300 border; checked secondary-bg-subtle, border secondary-icon-default, gold tick. Label 14/20 Regular (text-primary checked, text-secondary otherwise). Count badge 16 high, inverse-5, 10/12 tertiary |
+| Owner select | As checkbox select, with an initials avatar or a status chip after the checkbox |
+| Date range | Preset interactive chips (Last 7 days, Last month, Custom; selected = bold gold), then From / To fields 12 apart: label 12/16 Medium text-secondary, `.input` with 20px `calendar-days`, placeholder DD/MM/YYYY in text-disabled |
+| Number range | Track 24 high: 6px bars border-subtle (radius 4) either side, selected part secondary-bg-bold, two 20px handles (white with a gold ring, read from the screenshot). From / To inputs with a unit prefix ("INR" 12/16 + 16px chevron, 1px border-default right edge, padding-right 8) then the value 14/20 |
+
+**Filter trigger** (1376:66724): 32 high pill, padding 8, gap 8; 16px `list-filter`, "Filter" 12/16 Medium text-secondary, count badge, 16px `chevron-down`. Shown open/applied: primary-bg-subtle, 1px primary-border-default, `--focus-ring`.
+
+**Popover multi-filter** (1376:66314, also 1376:66931 and 1377:67918): 640 × 480, white, 1px border-subtle, radius 12, `--shadow-primary`.
+- Header: padding 12, 1px border-subtle bottom; toggle tab group (subtle 75%, padding 4; tabs 12/16 Medium, padding 6/6/6/12, selected white, with count badges) and "Clear all" right.
+- Left list: 200 wide, padding 12, 1px border-subtle right. Items padding 10, radius 8, 12/16 Medium text-secondary; selected secondary-surface, text-primary; count 10/12 tertiary with no fill.
+- Right: padding 12, gap 12. Search input padding 10, pill, 1px border-default, 16px `search`, 12/16 placeholder tertiary. Option rows as in checkbox select.
+- Footer: 48 high, padding 12, 1px border-subtle top; "3 of 15 selected" 14/20 tertiary, "Clear" right.
+
+**Gaps:** the Figma page has no hover, focus or disabled states for the drawer, groups or popover sections; the code uses the base rules (hover `--inverse-5`, `--focus-ring`). The range handle is an image in Figma; its ring colour is read from the render. The page's "Design note" frames hold placeholder text and are ignored.
+
 ## 5. Icons
 
 - **The library is Lucide.** The Icons page (13:6) holds 1,694 Lucide symbols, 24×24 master size.

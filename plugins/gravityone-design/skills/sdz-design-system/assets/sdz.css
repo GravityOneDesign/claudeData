@@ -2731,3 +2731,593 @@ td:is(.empty, .empty--inline) {
   border-radius: 0;
   padding-left: 0;
 }
+
+/* ---------- Filters (SDZ Figma page "Filter Components" 1325:61311, packaged 25 Nov 2026) ----------
+   Side drawer filter (1325:61332), popover multi-filter (1376:65406) and their controls. DESIGN_SYSTEM.md "Filters"; DESIGN_TOKENS §4.13. */
+:root {
+  --shadow-side-drawer: -4px 0 8px 0 var(--inverse-10); /* Figma "Shadow side drawer" */
+  --utility-gray-100: #f5f5f5; /* Figma Utility colors/Gray/utility gray 100: switch off fill */
+  --utility-gray-300: #d3d3d3; /* Figma Utility colors/Gray/utility gray 300: checkbox ring */
+  --corner-xs: 4px; /* Figma Corner/Corner xs: range track */
+  --corner-sm: 6px; /* Figma Corner/Corner sm: checkbox */
+}
+
+/* Count badge: 16 high pill, 10/12 tertiary on inverse-5 (Figma "Count badge" 487:85347). */
+.ds-count-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--spacing-xs);
+  box-sizing: border-box;
+  border-radius: var(--corner-full);
+  background: var(--inverse-5);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 400;
+  color: var(--global-text-tertiary);
+}
+
+/* Inside an interactive chip (chips multi selection 1356:63601): white badge; on a selected chip, subtle 15% with white text. */
+.ichip .ds-count-badge {
+  background: var(--global-white);
+}
+
+.ichip:is(.on, .selected, [aria-pressed=true], :has(> input:checked)) .ds-count-badge {
+  background: var(--subtle-15);
+  color: var(--global-white);
+}
+
+/* Filter trigger (popover "filters" 1376:66724): 32 high pill, list-filter icon, 12/16 Medium label, count, chevron. Open or applied = primary-bg-subtle,
+   primary-border-default and the focus ring. */
+.ds-filter-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  height: 32px;
+  box-sizing: border-box;
+  padding: var(--spacing-md);
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-full);
+  background: var(--global-surface-subtle);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--global-text-secondary);
+  cursor: pointer;
+}
+.ds-filter-trigger:hover {
+  background: var(--global-surface-raised);
+}
+.ds-filter-trigger.on, .ds-filter-trigger[aria-expanded=true] {
+  background: var(--primary-bg-subtle);
+  border-color: var(--primary-border-default);
+  box-shadow: var(--focus-ring);
+}
+.ds-filter-trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-filter-trigger :is(app-icon, svg.lucide) {
+  color: var(--global-icon-default);
+}
+
+/* "Clear" and "Clear all" text action: 11/16 Medium error text, pill (Other CTA). */
+.ds-clear {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-xl);
+  border: 0;
+  border-radius: var(--corner-full);
+  background: transparent;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--error-text-default);
+  cursor: pointer;
+}
+.ds-clear:hover {
+  background: var(--inverse-5);
+}
+.ds-clear:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Side drawer filter (1325:61332): 480 wide panel docked right. White header and footer, grey body holding one white card per filter. */
+.ds-filter-drawer {
+  display: flex;
+  flex-direction: column;
+  width: 480px;
+  max-width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--global-white);
+  box-shadow: var(--shadow-side-drawer);
+}
+
+.ds-filter-drawer__head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xxl);
+  border-bottom: 1px solid var(--global-border-subtle);
+}
+
+.ds-filter-drawer__title {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.09px;
+  color: var(--global-text-primary);
+}
+
+.ds-filter-drawer__icon {
+  display: inline-grid;
+  place-items: center;
+  padding: var(--spacing-md);
+  border-radius: var(--corner-md);
+  background: var(--global-white);
+  box-shadow: var(--shadow-icon-tile);
+  color: var(--primary-text-default);
+}
+
+.ds-filter-drawer__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  overflow-y: auto;
+  padding: var(--spacing-xl);
+  background: var(--global-bg-subtle);
+}
+
+.ds-filter-drawer__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xxl);
+  border-top: 1px solid var(--global-border-subtle);
+}
+
+.ds-filter-drawer__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  margin-left: auto;
+}
+
+/* Filter group card (Demo frames): <details> white card, radius 12, padding 12, gap 12. Header 16/24 SemiBold, optional .ds-clear,
+   24px grey chevron disc (up when open). One per filter; several may be open. */
+.ds-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border-radius: var(--corner-xl);
+  background: var(--global-white);
+}
+
+.ds-filter-group > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  list-style: none;
+  cursor: pointer;
+}
+.ds-filter-group > summary::-webkit-details-marker {
+  display: none;
+}
+.ds-filter-group > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--corner-md);
+}
+
+.ds-filter-group__title {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.08px;
+  color: var(--global-text-primary);
+}
+
+.ds-filter-group__chev {
+  display: inline-grid;
+  place-items: center;
+  padding: var(--spacing-xs);
+  border-radius: var(--corner-full);
+  background: var(--global-surface-subtle);
+  color: var(--global-icon-default);
+  transform: rotate(180deg);
+}
+
+.ds-filter-group[open] .ds-filter-group__chev {
+  transform: none;
+}
+
+.ds-filter-group__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Option row (checkbox select, owner select): pill, padding 10/8/10/10, 20px checkbox, 14/20 label (secondary; primary when checked), count badge right. */
+.ds-filter-options {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-filter-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-md) var(--spacing-lg) var(--spacing-lg);
+  border-radius: var(--corner-full);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--global-text-secondary);
+  cursor: pointer;
+}
+.ds-filter-option:hover {
+  background: var(--inverse-5);
+}
+.ds-filter-option:has(> input:checked) {
+  color: var(--global-text-primary);
+}
+.ds-filter-option:has(> input:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.ds-filter-option__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Checkbox (Checkbox base 642:10541 / 642:10553): 20px, radius 6, gray-300 ring on white; checked = secondary-bg-subtle with a gold ring and gold tick. */
+.ds-check {
+  appearance: none;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--utility-gray-300);
+  border-radius: var(--corner-sm);
+  background: var(--global-white) center/14px no-repeat;
+  cursor: pointer;
+}
+.ds-check:checked {
+  border-color: var(--secondary-icon-default);
+  background-color: var(--secondary-bg-subtle);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ba8938' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E");
+}
+.ds-check:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.ds-check:disabled {
+  background-color: var(--global-surface-disabled);
+  cursor: default;
+}
+
+/* Boolean toggle row (1354:63311): 14/20 label left, switch right. Switch (Toggle 475:20620 / 475:20623): 52 x 32 pill.
+   On = primary-bg-bold with a 24px white knob; off = gray-100 with a 2px border-default ring and a 16px icon-light knob. */
+.ds-switch-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--global-text-primary);
+  cursor: pointer;
+}
+
+.ds-switch-row > span {
+  flex: 1 1 auto;
+}
+
+.ds-switch {
+  appearance: none;
+  position: relative;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  box-sizing: border-box;
+  border: 2px solid var(--global-border-default);
+  border-radius: var(--corner-full);
+  background: var(--utility-gray-100);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.ds-switch::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--spacing-sm);
+  width: 16px;
+  height: 16px;
+  border-radius: var(--corner-full);
+  background: var(--global-icon-light);
+  transform: translateY(-50%);
+  transition: left 0.15s, width 0.15s, height 0.15s;
+}
+.ds-switch:checked {
+  border-color: var(--primary-bg-bold);
+  background: var(--primary-bg-bold);
+}
+.ds-switch:checked::before {
+  left: calc(100% - 26px);
+  width: 24px;
+  height: 24px;
+  background: var(--global-white);
+}
+.ds-switch:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.ds-switch:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-switch, .ds-switch::before {
+    transition: none;
+  }
+}
+/* Text toggle in a filter (1354:63345): .ds-toggle with the primary modifier; the selected segment is primary-bg-bold with white text. */
+.ds-toggle--primary > :is(button, a, label).on, .ds-toggle--primary > :is(button, a, label).active, .ds-toggle--primary > :is(button, a, label)[aria-pressed=true], .ds-toggle--primary > :is(button, a, label)[aria-checked=true], .ds-toggle--primary > :is(button, a, label):has(> input:checked) {
+  background: var(--primary-bg-bold);
+  color: var(--global-white);
+}
+
+/* Range slider (Number range 1358:63964): 24 high; 6px track border-subtle, selected part secondary-bg-bold, 20px white handles with a gold ring.
+   Two native range inputs stacked; script sets --from and --to (0-100%) on .ds-range to paint the selected part. */
+.ds-range {
+  position: relative;
+  height: 24px;
+  --from: 0%;
+  --to: 100%;
+}
+
+.ds-range::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: var(--corner-xs);
+  transform: translateY(-50%);
+  background: linear-gradient(to right, var(--global-border-subtle) var(--from), var(--secondary-bg-bold) var(--from), var(--secondary-bg-bold) var(--to), var(--global-border-subtle) var(--to));
+}
+
+.ds-range > input[type=range] {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.ds-range > input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 2px solid var(--secondary-bg-bold);
+  border-radius: var(--corner-full);
+  background: var(--global-white);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.ds-range > input[type=range]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 2px solid var(--secondary-bg-bold);
+  border-radius: var(--corner-full);
+  background: var(--global-white);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.ds-range > input[type=range]:focus-visible {
+  outline: none;
+}
+.ds-range > input[type=range]:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--focus-ring);
+}
+.ds-range > input[type=range]:focus-visible::-moz-range-thumb {
+  box-shadow: var(--focus-ring);
+}
+
+/* From / to pair (date range, number range): two labelled fields side by side, 12 apart. Labels 12/16 Medium secondary. */
+.ds-range-fields {
+  display: flex;
+  gap: var(--spacing-xl);
+}
+
+.ds-range-fields > label {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--global-text-secondary);
+}
+
+/* Input with a leading unit (number range: "INR" + chevron, then the value): .input frame, prefix split by a 1px border-default line. */
+.ds-input-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  height: 44px;
+  box-sizing: border-box;
+  padding: var(--spacing-xl);
+  border: 1px solid var(--global-border-default);
+  border-radius: var(--corner-full);
+  background: var(--global-white);
+}
+.ds-input-group:focus-within {
+  border-color: var(--primary-border-default);
+  box-shadow: var(--focus-ring);
+}
+.ds-input-group > input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--global-text-secondary);
+}
+
+.ds-input-group__prefix {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding-right: var(--spacing-md);
+  border-right: 1px solid var(--global-border-default);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-secondary);
+}
+
+/* Popover multi-filter (1376:66314): 640 wide card, border-subtle, radius 12, shadow-primary. Header: toggle tabs + Clear all; body: 200px section list
+   on the left (selected = secondary-surface), search and options on the right; footer: "3 of 15 selected" + Clear. */
+.ds-filter-popover {
+  display: flex;
+  flex-direction: column;
+  width: 640px;
+  max-width: 100%;
+  max-height: 480px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-xl);
+  background: var(--global-white);
+  box-shadow: var(--shadow-primary);
+}
+
+.ds-filter-popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border-bottom: 1px solid var(--global-border-subtle);
+}
+
+.ds-filter-popover__body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.ds-filter-popover__nav {
+  display: flex;
+  flex: 0 0 200px;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+  border-right: 1px solid var(--global-border-subtle);
+}
+
+.ds-filter-popover__section {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border: 0;
+  border-radius: var(--corner-md);
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--global-text-secondary);
+  cursor: pointer;
+}
+.ds-filter-popover__section > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-filter-popover__section:hover {
+  background: var(--inverse-5);
+}
+.ds-filter-popover__section.on, .ds-filter-popover__section[aria-selected=true], .ds-filter-popover__section[aria-current=true] {
+  background: var(--secondary-bg-subtle);
+  color: var(--global-text-primary);
+}
+.ds-filter-popover__section:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-filter-popover__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ds-filter-popover__list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  min-height: 0;
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+}
+
+.ds-filter-popover__list .search {
+  width: 100%;
+}
+
+.ds-filter-popover__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: var(--spacing-xl);
+  border-top: 1px solid var(--global-border-subtle);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--global-text-tertiary);
+}
+
+.ds-filter-popover__foot > span {
+  flex: 1 1 auto;
+}

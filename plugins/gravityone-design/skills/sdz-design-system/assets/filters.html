@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDZ filters starter</title>
+  <!-- SDZ filters (Figma page Filter Components 1325:61311): side drawer filter and popover multi-filter. Copy the markup you need. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sdz.css">
+  <style>
+    /* Demo layout only. */
+    body { background: var(--global-bg-subtle); margin: 0; }
+    main { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--section-gap); padding: var(--section-gap) var(--page-gutter); }
+    .demo-drawer { height: 860px; }
+    .demo-col { display: flex; flex-direction: column; gap: var(--section-gap); }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Side drawer filter: header, grey body of filter groups, footer -->
+    <aside class="ds-filter-drawer demo-drawer" role="dialog" aria-label="Filters">
+      <header class="ds-filter-drawer__head">
+        <h2 class="ds-filter-drawer__title"><span class="ds-filter-drawer__icon"><i data-lucide="list-filter"></i></span>Filters
+          <span class="ds-chip ds-chip--blue ds-chip--sm">3 applied</span></h2>
+        <button type="button" class="ds-clear">Clear all</button>
+        <button type="button" class="icon-btn icon-btn--filled" aria-label="Close filters"><i data-lucide="x"></i></button>
+      </header>
+      <div class="ds-filter-drawer__body">
+        <details class="ds-filter-group" open>
+          <summary><span class="ds-filter-group__title">Owner</span><span class="ds-filter-group__chev"><i data-lucide="chevron-up"></i></span></summary>
+          <div class="ds-filter-group__body">
+            <div class="ds-toggle ds-toggle--primary" role="radiogroup" aria-label="Mine only">
+              <label><input type="radio" name="mine" checked><span>Yes</span></label>
+              <label><input type="radio" name="mine"><span>No</span></label>
+            </div>
+          </div>
+        </details>
+        <details class="ds-filter-group" open>
+          <summary><span class="ds-filter-group__title">Show</span><span class="ds-filter-group__chev"><i data-lucide="chevron-up"></i></span></summary>
+          <div class="ds-filter-group__body">
+            <label class="ds-switch-row"><span>My items only</span><input type="checkbox" class="ds-switch" checked></label>
+            <label class="ds-switch-row"><span>Include archived</span><input type="checkbox" class="ds-switch"></label>
+          </div>
+        </details>
+        <details class="ds-filter-group" open>
+          <summary><span class="ds-filter-group__title">Status</span><span class="ds-filter-group__chev"><i data-lucide="chevron-up"></i></span></summary>
+          <div class="ds-filter-group__body">
+            <div class="ichips">
+              <label class="ichip"><input type="checkbox" checked>All <span class="ds-count-badge">24</span></label>
+              <label class="ichip"><input type="checkbox">On hold <span class="ds-count-badge">8</span></label>
+              <label class="ichip"><input type="checkbox">At risk <span class="ds-count-badge">5</span></label>
+              <label class="ichip"><input type="checkbox">Done <span class="ds-count-badge">41</span></label>
+            </div>
+          </div>
+        </details>
+        <details class="ds-filter-group" open>
+          <summary><span class="ds-filter-group__title">Division</span><button type="button" class="ds-clear">Clear</button><span class="ds-filter-group__chev"><i data-lucide="chevron-up"></i></span></summary>
+          <div class="ds-filter-options ds-filter-group__body">
+            <label class="ds-filter-option"><input type="checkbox" class="ds-check" checked><span class="ds-filter-option__label">Corporate services</span><span class="ds-count-badge">10</span></label>
+            <label class="ds-filter-option"><input type="checkbox" class="ds-check"><span class="ds-filter-option__label">Community programs</span><span class="ds-count-badge">7</span></label>
+            <label class="ds-filter-option"><input type="checkbox" class="ds-check"><span class="ds-filter-option__label">Digital services</span><span class="ds-count-badge">12</span></label>
+          </div>
+        </details>
+        <details class="ds-filter-group" open>
+          <summary><span class="ds-filter-group__title">Date range</span><span class="ds-filter-group__chev"><i data-lucide="chevron-up"></i></span></summary>
+          <div class="ds-filter-group__body">
+            <div class="ichips">
+              <label class="ichip"><input type="radio" name="preset">Last 7 days</label>
+              <label class="ichip"><input type="radio" name="preset">Last month</label>
+              <label class="ichip"><input type="radio" name="preset" checked>Custom</label>
+            </div>
+            <div class="ds-range-fields">
+              <label>From<input class="input" type="date"></label>
+              <label>To<input class="input" type="date"></label>
+            </div>
+          </div>
+        </details>
+        <details class="ds-filter-group" open>
+          <summary><span class="ds-filter-group__title">Budget</span><button type="button" class="ds-clear">Clear</button><span class="ds-filter-group__chev"><i data-lucide="chevron-up"></i></span></summary>
+          <div class="ds-filter-group__body">
+            <div class="ds-range" id="budget">
+              <input type="range" min="0" max="200000" step="1000" value="20000" aria-label="Minimum budget">
+              <input type="range" min="0" max="200000" step="1000" value="120000" aria-label="Maximum budget">
+            </div>
+            <div class="ds-range-fields">
+              <label>From<span class="ds-input-group"><span class="ds-input-group__prefix">AUD</span><input value="20000" inputmode="numeric"></span></label>
+              <label>To<span class="ds-input-group"><span class="ds-input-group__prefix">AUD</span><input value="120000" inputmode="numeric"></span></label>
+            </div>
+          </div>
+        </details>
+      </div>
+      <footer class="ds-filter-drawer__foot">
+        <button type="button" class="btn btn--ghost"><i data-lucide="rotate-ccw"></i>Reset</button>
+        <span class="ds-filter-drawer__actions">
+          <button type="button" class="btn">Cancel</button>
+          <button type="button" class="cta">Show 128 results<span class="cta__icon"><i data-lucide="save"></i></span></button>
+        </span>
+      </footer>
+    </aside>
+
+    <!-- Popover multi-filter, opened from a filter trigger in a toolbar -->
+    <div class="demo-col">
+      <button type="button" class="ds-filter-trigger" aria-expanded="true"><i data-lucide="list-filter"></i>Filter<span class="ds-count-badge">3</span><i data-lucide="chevron-down"></i></button>
+      <div class="ds-filter-popover" role="dialog" aria-label="Filter">
+        <div class="ds-filter-popover__head">
+          <div class="ds-toggle" role="radiogroup" aria-label="Filter set">
+            <label><input type="radio" name="set" checked><span>Projects</span><span class="ds-count-badge">10</span></label>
+            <label><input type="radio" name="set"><span>Programs</span></label>
+            <label><input type="radio" name="set"><span>Risks</span><span class="ds-count-badge">10</span></label>
+          </div>
+          <button type="button" class="ds-clear">Clear all</button>
+        </div>
+        <div class="ds-filter-popover__body">
+          <nav class="ds-filter-popover__nav" aria-label="Filter sections">
+            <button type="button" class="ds-filter-popover__section on"><span>Owner</span><span class="ds-count-badge">3</span></button>
+            <button type="button" class="ds-filter-popover__section"><span>Division</span></button>
+            <button type="button" class="ds-filter-popover__section"><span>Status</span></button>
+            <button type="button" class="ds-filter-popover__section"><span>Capability</span><span class="ds-count-badge">5</span></button>
+          </nav>
+          <div class="ds-filter-popover__main">
+            <div class="ds-filter-popover__list">
+              <label class="search"><i data-lucide="search"></i><input type="search" placeholder="Search" aria-label="Search owners"></label>
+              <div class="ds-filter-options">
+                <label class="ds-filter-option"><input type="checkbox" class="ds-check" checked><span class="ds-filter-option__label">Alex Rivera</span><span class="ds-count-badge">10</span></label>
+                <label class="ds-filter-option"><input type="checkbox" class="ds-check" checked><span class="ds-filter-option__label">Priya Nair</span><span class="ds-count-badge">6</span></label>
+                <label class="ds-filter-option"><input type="checkbox" class="ds-check"><span class="ds-filter-option__label">Sam Lee</span><span class="ds-count-badge">4</span></label>
+                <label class="ds-filter-option"><input type="checkbox" class="ds-check" checked><span class="ds-filter-option__label">Jordan Ellis</span><span class="ds-count-badge">9</span></label>
+                <label class="ds-filter-option"><input type="checkbox" class="ds-check"><span class="ds-filter-option__label">Morgan Tate</span><span class="ds-count-badge">2</span></label>
+              </div>
+            </div>
+            <div class="ds-filter-popover__foot"><span>3 of 15 selected</span><button type="button" class="ds-clear">Clear</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    lucide.createIcons({ attrs: { width: 16, height: 16, 'stroke-width': 2 } });
+    // Range slider: paint the selected part between the two handles.
+    document.querySelectorAll('.ds-range').forEach(r => {
+      const [a, b] = r.querySelectorAll('input');
+      const paint = () => {
+        const lo = Math.min(+a.value, +b.value), hi = Math.max(+a.value, +b.value), max = +a.max;
+        r.style.setProperty('--from', lo / max * 100 + '%'); r.style.setProperty('--to', hi / max * 100 + '%');
+      };
+      a.addEventListener('input', paint); b.addEventListener('input', paint); paint();
+    });
+  </script>
+</body>
+</html>
