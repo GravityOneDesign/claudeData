@@ -26,7 +26,9 @@ If the repo is private, you need read access to `GravityOneDesign/claudeData` on
 
 ### Claude.ai and Claude desktop chat
 
-Plugins from this repo reach Claude Code only. For claude.ai chat and Claude desktop, an Owner (Taruun or Manish) uploads each skill folder as a zip under Organization settings > Plugins & skills, which gives it to every member.
+Plugins from this repo reach Claude Code only. For claude.ai chat and Claude desktop, an Owner (Taruun or Manish) uploads each skill folder as a zip under Organization settings > Plugins & skills, which gives it to every member. `design-router` and `sdz-design-system` were uploaded on 25 Nov 2026.
+
+The zips must have the skill folder at the top with `SKILL.md` inside, and forward-slash paths. Windows' built-in zip (Explorer "Compress" and PowerShell `Compress-Archive`) writes backslashes, so build them with `zip -r` (macOS, Linux, WSL) or 7-Zip. They go in `dist/`, which git ignores.
 
 ## Layout
 
@@ -52,6 +54,7 @@ The source is the SDZ Figma file (`GOoqbxrNv9TxD8dmxoZ7O5`) and its reference im
 4. Copy `DESIGN_SYSTEM.md` to `references/registry.md` and `DESIGN_TOKENS.md` to `references/tokens.md`, keeping the source note at the top.
 5. Open `assets/starter.html` in a browser to check it still renders.
 6. Record Figma changes in `references/figma-changes.md`, bump `version` in `plugin.json` and `marketplace.json`, and open a pull request.
+7. After it merges, rebuild the changed skill's zip and upload it again in claude.ai (Organization settings > Plugins & skills). claude.ai doesn't sync from this repo.
 
 ## Adding something new
 
