@@ -2,7 +2,8 @@
    Compiled from SDZ_control_tower app/src/app/layout/shell.scss (the reference implementation) on 2026-12-02.
    Do not edit by hand: change the source, recompile, copy here. Load after sdz.css (it uses its tokens).
    Post-compile edits: the component :host rule removed; .page-pad added (page content padding: --page-gutter 16, as measured on the Control Tower pages);
-   .round-button added (the header search and tasks buttons, from shared/universal-search.ts and task-inbox.ts). */
+   .round-button added (the header search and tasks buttons, from shared/universal-search.ts and task-inbox.ts);
+   button fill by surface added (2 Dec 2026): the CTA pill is white on grey surfaces, light blue on white ones. */
 /* SDZ Control Tower shell. Design system Main layout (985:82686) and Overview (286:35292); tokens in styles.scss. */
 
 /* The blue shell frames the grey canvas on every side; only the canvas scrolls (DESIGN_TOKENS.md §3.1). */
@@ -469,4 +470,24 @@
 .round-button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
+}
+
+/* Button fill by surface (2 Dec 2026): a pill never matches the surface behind it. The Primary CTA is light blue (Primary
+   bg subtle) on white surfaces and white on grey ones (the canvas, grey tiles); .cta--white forces white. Secondary buttons
+   on grey use .btn--white (sdz.css). */
+.cta {
+  background: var(--cta-fill, var(--primary-bg-subtle));
+}
+.cta--white {
+  --cta-fill: var(--global-white);
+}
+.canvas,
+:is(.ds-subsection, .ds-info-tile, .ds-quickcard) {
+  --cta-fill: var(--global-white);
+}
+:is(.ds-section, .ds-widget, .ds-filter-drawer, .ds-filter-popover, .ds-filter-group, [role=dialog], .menu__panel) {
+  --cta-fill: var(--primary-bg-subtle);
+}
+.ds-section :is(.ds-subsection, .ds-info-tile) {
+  --cta-fill: var(--global-white);
 }
