@@ -1,7 +1,7 @@
 /* SDZ page shell: header, global rail, canvas and content area of every SDZ screen.
    Compiled from SDZ_control_tower app/src/app/layout/shell.scss (the reference implementation) on 2026-12-02.
    Do not edit by hand: change the source, recompile, copy here. Load after sdz.css (it uses its tokens).
-   Post-compile edits: the component :host rule removed; .page-pad added (page content padding, from styles.scss);
+   Post-compile edits: the component :host rule removed; .page-pad added (page content padding: --page-gutter 16, as measured on the Control Tower pages);
    .round-button added (the header search and tasks buttons, from shared/universal-search.ts and task-inbox.ts). */
 /* SDZ Control Tower shell. Design system Main layout (985:82686) and Overview (286:35292); tokens in styles.scss. */
 
@@ -443,9 +443,9 @@
   }
 }
 
-/* Page content inside the outlet: side and bottom padding 24 (styles.scss .page-pad); the outlet already adds 16 on top. */
+/* Page content inside the outlet: 16 (--page-gutter) at the sides and bottom; the outlet already adds 16 on top. */
 .page-pad {
-  padding: 0 var(--spacing-4xl) var(--spacing-4xl);
+  padding: 0 var(--page-gutter) var(--page-gutter);
 }
 
 /* Header search and tasks buttons: 32 round, white 10% fill, white 25% ring (shared/universal-search.ts, task-inbox.ts). */
