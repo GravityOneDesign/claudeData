@@ -4,84 +4,154 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SDZ prototype starter</title>
-  <!-- SDZ design system: DM Sans + the shared sdz.css (tokens and .ds-* components). Keep both. -->
+  <!-- SDZ design system: DM Sans, the shared sdz.css (tokens and .ds-* components) and shell.css (the page shell). Keep all three. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="sdz.css">
+  <link rel="stylesheet" href="shell.css">
   <style>
-    /* Page layout only, with layout tokens. Components come from sdz.css; never restyle them here. */
-    body { background: var(--global-bg-subtle); margin: 0; }
-    main { padding: var(--section-gap) var(--page-gutter); display: grid; gap: var(--section-gap); max-width: 1392px; margin: 0 auto; }
+    /* Page layout only, with layout tokens. Components come from sdz.css and the frame from shell.css; never restyle them here. */
+    .page { display: grid; gap: var(--section-gap); }
   </style>
 </head>
 <body>
-  <main>
-    <header class="ds-page-head">
-      <h1 class="ds-page-head__title">Portfolio overview</h1>
-      <span class="ds-page-head__end">
-        <button type="button" class="btn btn--white btn--sm"><i data-lucide="download"></i>Export</button>
-      </span>
-    </header>
-
-    <nav class="ds-tabs" aria-label="Areas">
-      <a class="ds-tab active" href="#" aria-current="page"><i data-lucide="layout-dashboard"></i>Overview</a>
-      <a class="ds-tab" href="#"><i data-lucide="folder-kanban"></i>Projects</a>
-      <a class="ds-tab" href="#"><i data-lucide="shield-alert"></i>Risks</a>
-    </nav>
-
-    <div class="ds-kpis">
-      <article class="ds-kpi">
-        <div class="ds-kpi__head"><h3 class="ds-kpi__title">Projects on track</h3></div>
-        <p class="ds-kpi__value">18<span class="ds-kpi__suffix">/24</span></p>
-        <p class="ds-kpi__caption">Active projects this quarter</p>
-      </article>
-      <article class="ds-kpi">
-        <div class="ds-kpi__head"><h3 class="ds-kpi__title">Budget spent</h3></div>
-        <p class="ds-kpi__value">41%<span class="ds-kpi__suffix">/52%</span></p>
-        <p class="ds-kpi__caption">Against planned spend</p>
-      </article>
-      <article class="ds-kpi">
-        <div class="ds-kpi__head"><h3 class="ds-kpi__title">Open risks</h3></div>
-        <p class="ds-kpi__value">7</p>
-        <p class="ds-kpi__caption">2 rated high</p>
-      </article>
-      <article class="ds-kpi">
-        <div class="ds-kpi__head"><h3 class="ds-kpi__title">Milestones due</h3></div>
-        <p class="ds-kpi__value">5</p>
-        <p class="ds-kpi__caption">In the next 30 days</p>
-      </article>
-    </div>
-
-    <section class="ds-section">
-      <div class="ds-section__head"><div>
-        <h2 class="ds-section__title"><i data-lucide="list-checks"></i>Projects</h2>
-        <p class="ds-section__sub">Every active project and its status</p>
-      </div></div>
-      <div class="toolbar">
-        <div class="toolbar__start">
-          <label class="search"><i data-lucide="search"></i><input type="search" placeholder="Search projects" aria-label="Search projects"></label>
-          <div class="ds-toggle" role="radiogroup" aria-label="Show">
-            <label><input type="radio" name="show" checked><span>All</span></label>
-            <label><input type="radio" name="show"><span>Off track</span></label>
-          </div>
-        </div>
-        <div class="toolbar__end">
-          <button type="button" class="cta">Add project<span class="cta__icon"><i data-lucide="plus"></i></span></button>
+  <!-- The page shell (SKILL.md "Page level"): every screen sits inside it. Only the content inside .page changes per screen. -->
+  <div class="shell">
+    <!-- Header 72px: white SDZ logo, divider, where you are; search, tasks and the user on the right. -->
+    <header class="topbar">
+      <div class="topbar__brand">
+        <a href="#" aria-label="Control Tower home"><img class="logo" src="sdz-logo-main-white.svg" alt="StrategyDotZero" width="152" height="32"></a>
+        <span class="topbar__divider" aria-hidden="true"></span>
+        <span class="topbar__title">Portfolio management</span>
+      </div>
+      <div class="topbar__actions">
+        <button type="button" class="round-button" aria-label="Search"><i data-lucide="search"></i></button>
+        <button type="button" class="round-button" aria-label="Tasks"><i data-lucide="bell"></i></button>
+        <div class="profile">
+          <button type="button" class="profile-chip" aria-label="User menu, Sam Patel">
+            <span class="profile-copy"><strong>Sam Patel</strong><small>Platform Administrator · Enterprise Technology</small></span>
+            <span class="avatar">SP</span>
+          </button>
         </div>
       </div>
-      <table class="ds-table">
-        <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead>
-        <tbody>
-          <tr><td>Digital service front door</td><td>Alex Rivera</td><td><span class="ds-chip ds-chip--green">On track</span></td></tr>
-          <tr><td>Records system upgrade</td><td>Sam Lee</td><td><span class="ds-chip ds-chip--amber">Alert</span></td></tr>
-          <tr><td>Regional office consolidation</td><td>Priya Nair</td><td><span class="ds-chip ds-chip--red">Off track</span></td></tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
-  <!-- Icons: Lucide, the set the SDZ file uses. 16px default, 20px in headers. -->
+    </header>
+
+    <div class="frame">
+      <div class="canvas">
+        <!-- Global rail: icons only (52px) by default; the 24px white chevron at its top opens it to 240px with labels.
+             Selected item: aria-current="page" (gold fill and a 4x20 bar when open). -->
+        <nav class="sidenav is-collapsed" aria-label="Main">
+          <button type="button" class="sidenav__toggle" aria-label="Expand navigation" aria-expanded="false"><i data-lucide="chevron-right"></i></button>
+          <div class="sidenav__body">
+            <div class="nav-group">
+              <a class="nav-item" href="#" title="Control Tower"><i data-lucide="house"></i><span class="nav-item__label">Control Tower</span></a>
+              <a class="nav-item" href="#" title="My actions"><i data-lucide="clipboard-check"></i><span class="nav-item__label">My actions</span></a>
+              <div class="nav-divider" role="separator"></div>
+              <div class="nav-label">Modules</div>
+              <a class="nav-item" href="#" title="Strategy &amp; Horizon Scanning"><i data-lucide="telescope"></i><span class="nav-item__label">Strategy &amp; Horizon Scanning</span></a>
+              <a class="nav-item" href="#" title="Planning &amp; Performance"><i data-lucide="trending-up"></i><span class="nav-item__label">Planning &amp; Performance</span></a>
+              <a class="nav-item" href="#" aria-current="page" title="PMO"><i data-lucide="folder-kanban"></i><span class="nav-item__label">PMO</span></a>
+              <a class="nav-item" href="#" title="Governance &amp; Risks"><i data-lucide="shield-check"></i><span class="nav-item__label">Governance &amp; Risks</span></a>
+            </div>
+            <div class="nav-group">
+              <a class="nav-item" href="#" title="Tour guide"><i data-lucide="compass"></i><span class="nav-item__label">Tour guide</span></a>
+              <a class="nav-item" href="#" title="Admin"><i data-lucide="settings-2"></i><span class="nav-item__label">Admin</span></a>
+            </div>
+          </div>
+        </nav>
+
+        <main class="content">
+          <!-- Module tabs: the first tab row of the module is primary (.ds-tabs), its pages a secondary row (.ds-subtabs). -->
+          <div class="module-head">
+            <nav class="ds-tabs" aria-label="Areas">
+              <a class="ds-tab active" href="#" aria-current="page"><i data-lucide="layout-dashboard"></i>Overview</a>
+              <a class="ds-tab" href="#"><i data-lucide="folder-kanban"></i>Projects</a>
+              <a class="ds-tab" href="#"><i data-lucide="shield-alert"></i>Risks</a>
+            </nav>
+          </div>
+
+          <div class="outlet outlet--module">
+            <div class="page page-pad">
+              <header class="ds-page-head">
+                <h1 class="ds-page-head__title">Portfolio overview</h1>
+                <span class="ds-page-head__end">
+                  <button type="button" class="btn btn--white btn--sm"><i data-lucide="download"></i>Export</button>
+                </span>
+              </header>
+
+              <div class="ds-kpis">
+                <article class="ds-kpi">
+                  <div class="ds-kpi__head"><h3 class="ds-kpi__title">Projects on track</h3></div>
+                  <p class="ds-kpi__value">18<span class="ds-kpi__suffix">/24</span></p>
+                  <p class="ds-kpi__caption">Active projects this quarter</p>
+                </article>
+                <article class="ds-kpi">
+                  <div class="ds-kpi__head"><h3 class="ds-kpi__title">Budget spent</h3></div>
+                  <p class="ds-kpi__value">41%<span class="ds-kpi__suffix">/52%</span></p>
+                  <p class="ds-kpi__caption">Against planned spend</p>
+                </article>
+                <article class="ds-kpi">
+                  <div class="ds-kpi__head"><h3 class="ds-kpi__title">Open risks</h3></div>
+                  <p class="ds-kpi__value">7</p>
+                  <p class="ds-kpi__caption">2 rated high</p>
+                </article>
+                <article class="ds-kpi">
+                  <div class="ds-kpi__head"><h3 class="ds-kpi__title">Milestones due</h3></div>
+                  <p class="ds-kpi__value">5</p>
+                  <p class="ds-kpi__caption">In the next 30 days</p>
+                </article>
+              </div>
+
+              <section class="ds-section">
+                <div class="ds-section__head"><div>
+                  <h2 class="ds-section__title"><i data-lucide="list-checks"></i>Projects</h2>
+                  <p class="ds-section__sub">Every active project and its status</p>
+                </div></div>
+                <div class="toolbar">
+                  <div class="toolbar__start">
+                    <label class="search"><i data-lucide="search"></i><input type="search" placeholder="Search projects" aria-label="Search projects"></label>
+                    <div class="ds-toggle" role="radiogroup" aria-label="Show">
+                      <label><input type="radio" name="show" checked><span>All</span></label>
+                      <label><input type="radio" name="show"><span>Off track</span></label>
+                    </div>
+                  </div>
+                  <div class="toolbar__end">
+                    <button type="button" class="cta">Add project<span class="cta__icon"><i data-lucide="plus"></i></span></button>
+                  </div>
+                </div>
+                <table class="ds-table">
+                  <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Digital service front door</td><td>Alex Rivera</td><td><span class="ds-chip ds-chip--green">On track</span></td></tr>
+                    <tr><td>Records system upgrade</td><td>Sam Lee</td><td><span class="ds-chip ds-chip--amber">Alert</span></td></tr>
+                    <tr><td>Regional office consolidation</td><td>Priya Nair</td><td><span class="ds-chip ds-chip--red">Off track</span></td></tr>
+                  </tbody>
+                </table>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+  <!-- Icons: Lucide, the set the SDZ file uses. 16px default, 20px in the header and the rail. -->
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script>lucide.createIcons({ attrs: { width: 16, height: 16, 'stroke-width': 2 } });</script>
+  <script>
+    const draw = () => {
+      lucide.createIcons({ attrs: { width: 16, height: 16, 'stroke-width': 2 } });
+      document.querySelectorAll('.sidenav .nav-item svg').forEach((s) => { s.setAttribute('width', 20); s.setAttribute('height', 20); });
+    };
+    draw();
+    // Rail open/close: the chevron toggles .is-collapsed and its own icon and label.
+    const rail = document.querySelector('.sidenav'), toggle = rail.querySelector('.sidenav__toggle');
+    toggle.addEventListener('click', () => {
+      const open = rail.classList.toggle('is-collapsed') === false;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Collapse navigation' : 'Expand navigation');
+      toggle.innerHTML = `<i data-lucide="${open ? 'chevron-left' : 'chevron-right'}"></i>`;
+      draw();
+    });
+  </script>
 </body>
 </html>

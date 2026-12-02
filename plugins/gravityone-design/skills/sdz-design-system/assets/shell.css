@@ -1,0 +1,508 @@
+/* SDZ page shell: header, global rail, canvas and content area of every SDZ screen.
+   Compiled from SDZ_control_tower app/src/app/layout/shell.scss (the reference implementation) on 2026-12-02.
+   Do not edit by hand: change the source, recompile, copy here. Load after sdz.css (it uses its tokens).
+   Post-compile edits: the component :host rule removed; .page-pad added (page content padding: --page-gutter 16, as measured on the Control Tower pages);
+   .round-button added (the header search and tasks buttons, from shared/universal-search.ts and task-inbox.ts);
+   button fill by surface added (2 Dec 2026): the CTA pill is white on grey surfaces, light blue on white ones. */
+/* SDZ Control Tower shell. Design system Main layout (985:82686) and Overview (286:35292); tokens in styles.scss. */
+
+/* The blue shell frames the grey canvas on every side; only the canvas scrolls (DESIGN_TOKENS.md §3.1). */
+.shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #0d225e;
+  background-image: var(--gradient-shell), var(--pm-shell-bg-image);
+  background-blend-mode: color-burn, normal;
+  background-size: cover, cover;
+  background-position: center, center;
+}
+
+/* Header 72px: 40px content + 16px top and bottom */
+.topbar {
+  flex-shrink: 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-xxl) var(--spacing-4xl);
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xxl);
+}
+.topbar__brand a {
+  display: flex;
+}
+
+.logo {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.topbar__divider {
+  width: 1px;
+  height: 24px;
+  background: var(--surface-50);
+}
+
+.topbar__title {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.profile-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+  color: #fff;
+}
+.profile-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 999px;
+}
+
+.profile-copy {
+  text-align: right;
+}
+
+.profile-chip strong {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.profile-chip small {
+  display: block;
+  color: var(--surface-75);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-25);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 0 var(--spacing-md) var(--spacing-md);
+  transition: margin-right 0.2s ease;
+}
+
+.canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  background: var(--global-bg-subtle);
+  border-radius: var(--corner-xl);
+  overflow: clip;
+}
+
+/* Global rail */
+.sidenav {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--gradient-dark-blue);
+  padding: var(--spacing-xxl) var(--spacing-md) var(--spacing-4xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+  color: var(--surface-75);
+  transition: width 0.2s ease;
+}
+
+.sidenav__toggle {
+  align-self: flex-end;
+  width: 24px;
+  height: 24px;
+  margin: var(--spacing-sm);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--corner-full);
+  background: #fff;
+  color: var(--primary-text-default);
+  box-shadow: var(--shadow-subtle);
+  cursor: pointer;
+}
+.sidenav__toggle:hover {
+  background: var(--primary-bg-subtle);
+}
+
+.sidenav__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-xxl);
+  padding-left: var(--spacing-md);
+  margin-left: calc(var(--spacing-md) * -1);
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.nav-divider {
+  height: 1px;
+  margin: var(--spacing-md);
+  background: var(--surface-15);
+}
+
+.nav-label {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--surface-50);
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-xs);
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  height: 36px;
+  padding: var(--spacing-md);
+  box-sizing: border-box;
+  border-radius: var(--corner-full);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--surface-75);
+  text-decoration: none;
+  width: 100%;
+}
+.nav-item:hover {
+  background: var(--surface-10);
+}
+.nav-item[aria-current=page] {
+  background: var(--secondary-brand-25);
+  color: #fff;
+}
+.nav-item[aria-current=page]::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 8px;
+  width: 4px;
+  height: 20px;
+  border-radius: var(--corner-full);
+  background: var(--secondary-border-subtle);
+}
+
+.nav-item__label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidenav.is-collapsed {
+  width: 52px;
+}
+.sidenav.is-collapsed .nav-item__label {
+  display: none;
+}
+.sidenav.is-collapsed .nav-label {
+  visibility: hidden;
+}
+.sidenav.is-collapsed .nav-item {
+  width: 36px;
+  justify-content: center;
+}
+.sidenav.is-collapsed .nav-item[aria-current=page] {
+  background: var(--subtle-15);
+}
+.sidenav.is-collapsed .nav-item[aria-current=page]::before {
+  width: 3px;
+  height: 22px;
+  top: 7px;
+  background: var(--primary-bg-subtle);
+}
+.sidenav.is-collapsed .sidenav__toggle {
+  align-self: center;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.outlet {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+/* Spacing rule (DESIGN_TOKENS.md §3.1): 16px between the tab rows and the first section; pages add no top padding of their own. */
+.outlet--module {
+  padding-top: var(--section-gap);
+}
+
+/* Strategy & Horizon Scanning: pill tabs (design system Tabs 15:22) and the area's pages as underline tabs */
+.module-head {
+  flex-shrink: 0;
+  padding: var(--spacing-xxl) var(--spacing-xxl) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Tab rows use the shared design-system classes .ds-tabs/.ds-tab and .ds-subtabs/.ds-subtab (styles.scss). */
+/* User menu */
+.user-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 300;
+  min-width: 260px;
+  padding: var(--spacing-sm);
+  background: #fff;
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-lg);
+  box-shadow: var(--shadow-primary);
+  animation: motion-fade-in 0.16s var(--motion-ease);
+}
+
+.user-menu-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.user-menu-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-bg-raised);
+  color: var(--primary-text-default);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-menu-copy {
+  display: grid;
+  gap: var(--spacing-xxs);
+}
+.user-menu-copy strong {
+  color: var(--global-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.user-menu-copy small {
+  color: var(--global-text-tertiary);
+  font-size: 11px;
+}
+
+.user-menu-divider {
+  height: 1px;
+  margin: var(--spacing-xs) 0;
+  background: var(--global-border-subtle);
+}
+
+.switch-role-label {
+  display: block;
+  padding: var(--spacing-sm) var(--spacing-lg) var(--spacing-xs);
+  color: var(--global-text-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.user-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 0;
+  border-radius: var(--corner-full);
+  background: none;
+  color: var(--global-text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.user-menu-item:hover:not(:disabled) {
+  background: var(--inverse-5);
+}
+.user-menu-item:disabled {
+  cursor: default;
+}
+.user-menu-item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.user-menu-item.logout {
+  color: var(--error-text-default);
+}
+.user-menu-item.logout:hover:not(:disabled) {
+  background: var(--error-bg-subtle);
+}
+
+.switch-role-item:disabled {
+  color: var(--global-text-primary);
+}
+
+.switch-role-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: transparent;
+}
+.switch-role-dot.on {
+  background: var(--primary-bg-bold);
+}
+
+.switch-role-copy {
+  display: grid;
+  gap: 1px;
+}
+.switch-role-copy small {
+  color: var(--global-text-tertiary);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .profile-copy {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .topbar {
+    padding: var(--spacing-xl) var(--spacing-xxl);
+  }
+  .frame {
+    padding: 0;
+  }
+  .canvas {
+    border-radius: 0;
+  }
+  .sidenav {
+    display: none;
+  }
+  .topbar__title {
+    display: none;
+  }
+}
+
+/* Page content inside the outlet: 16 (--page-gutter) at the sides and bottom; the outlet already adds 16 on top. */
+.page-pad {
+  padding: 0 var(--page-gutter) var(--page-gutter);
+}
+
+/* Header search and tasks buttons: 32 round, white 10% fill, white 25% ring (shared/universal-search.ts, task-inbox.ts). */
+.round-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-25);
+  background: var(--surface-10);
+  color: #fff;
+  cursor: pointer;
+}
+.round-button:hover {
+  background: var(--surface-15);
+  border-color: var(--surface-50);
+}
+.round-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Button fill by surface (2 Dec 2026): a pill never matches the surface behind it. The Primary CTA is light blue (Primary
+   bg subtle) on white surfaces and white on grey ones (the canvas, grey tiles); .cta--white forces white. Secondary buttons
+   on grey use .btn--white (sdz.css). */
+.cta {
+  background: var(--cta-fill, var(--primary-bg-subtle));
+}
+.cta--white {
+  --cta-fill: var(--global-white);
+}
+.canvas,
+:is(.ds-subsection, .ds-info-tile, .ds-quickcard) {
+  --cta-fill: var(--global-white);
+}
+:is(.ds-section, .ds-widget, .ds-filter-drawer, .ds-filter-popover, .ds-filter-group, [role=dialog], .menu__panel) {
+  --cta-fill: var(--primary-bg-subtle);
+}
+.ds-section :is(.ds-subsection, .ds-info-tile) {
+  --cta-fill: var(--global-white);
+}
+
+/* Secondary button fill by surface (2 Dec 2026), as the CTA: grey on white surfaces, white on grey ones. */
+.btn:not(.btn--ghost):not(.btn--danger):not(.btn--white) {
+  background: var(--btn-fill, var(--global-surface-subtle));
+}
+.canvas,
+:is(.ds-subsection, .ds-info-tile, .ds-quickcard) {
+  --btn-fill: var(--global-white);
+}
+:is(.ds-section, .ds-widget, .ds-filter-drawer, .ds-filter-popover, .ds-filter-group, [role=dialog], .menu__panel) {
+  --btn-fill: var(--global-surface-subtle);
+}
+.ds-section :is(.ds-subsection, .ds-info-tile) {
+  --btn-fill: var(--global-white);
+}
