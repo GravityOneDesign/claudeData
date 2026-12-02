@@ -12,7 +12,8 @@ The SDZ Figma file is the source of truth: https://www.figma.com/design/GOoqbxrN
 | File | Use it for |
 |---|---|
 | `assets/sdz.css` | The whole system as CSS: every token and every shared `.ds-*` component. Link it; don't copy parts of it. |
-| `assets/starter.html` | A working page (header, tabs, KPI cards, section, toolbar, table, chips, CTA). Start every prototype from it. |
+| `assets/shell.css` | The page shell: 72px header, global rail with its collapse chevron, canvas and content area, as in the SDZ Control Tower. Link it after `sdz.css`. |
+| `assets/starter.html` | A working screen inside the shell (header, rail, module tabs, page header, KPI cards, section, toolbar, table, chips, CTA). Start every prototype from it. |
 | `assets/filters.html` | Working filters: the side drawer filter (toggles, switches, chips, checkbox list, date and number ranges) and the popover multi-filter with its trigger. Copy the markup for any filter UI. |
 | `assets/background-pattern.png`, `frontdoor-bg.webp`, `patterns/`, `sdz-logo-main-white.svg` | Images the CSS and shell use (shell background, hero banner, front-door card patterns, logo). |
 | `references/registry.md` | Every allowed component, its Figma node, its class names and when to use it. Read before building a screen. |
@@ -22,11 +23,25 @@ The SDZ Figma file is the source of truth: https://www.figma.com/design/GOoqbxrN
 
 ## How to build an SDZ prototype
 
-1. Copy `assets/starter.html`, `assets/sdz.css` and the images next to your page (or link them by path). Keep the DM Sans font link and the Lucide icon script.
+1. Copy `assets/starter.html`, `assets/sdz.css`, `assets/shell.css` and the images next to your page (or link them by path). Keep the DM Sans font link and the Lucide icon script.
 2. Read `references/registry.md` and pick components from it. Use the class names exactly as listed.
 3. Write only page layout in your own CSS, with the layout tokens: `--page-gutter`, `--section-gap`, `--panel-padding`, `--tile-gap`. Never restyle a `.ds-*` class or a shared control (`.btn`, `.cta`, `.input`, `.search`, `.ds-table` and the rest of the locked list).
 4. Colours, spacing, radius, shadows and type come from tokens only (`var(--...)`). No raw hex, no raw px for gaps, padding or margins, no new font sizes.
 5. Before you hand back, check the page against the rules below.
+
+## Page level
+
+Every SDZ screen sits in the same shell, so a prototype looks like the SDZ Control Tower before any component is placed. Build it from `starter.html`; change only what is inside `.page`.
+
+- **Shell** (`.shell`): the Gradient shell over `background-pattern.png` (colour-burn) fills the window; only the canvas scrolls. No other page background, no white page edge.
+- **Header** (`.topbar`, 72px, padding 16/24): on the shell background, no fill of its own. Left: the white SDZ logo (`sdz-logo-main-white.svg`, 32 high), a 1px white 50% divider, then where you are (module name, 14/20 Regular white). Right: search and tasks as 32px `.round-button`s, then the user (name 14/20 Medium, role 12/16 white 75%, 40px avatar on white 25%). Prototype-only controls (view-as, reset) also sit here, on the same white transparent layers.
+- **Frame and canvas** (`.frame`, `.canvas`): 8px of shell on the left, right and bottom; the canvas is `--global-bg-subtle` with Corner xl (12) and holds the rail and the content.
+- **Global rail** (`.sidenav`): inside the canvas on the left, Gradient dark blue. Collapsed by default: 52px, icons only (20px). Open: 240px with labels. Items (`.nav-item`) are 36px pills, 12/16 Medium, white 75%; hover white 10%; selected (`aria-current="page"`) gold 25% fill, white text and a 4×20 gold bar at the left edge (collapsed: Subtle 15% fill and a light bar). Groups are split by a white 15% divider and an 11/16 "Modules" label; Tour guide and Admin sit at the bottom.
+- **Rail chevron** (`.sidenav__toggle`): a 24px white circle with a 16px primary-blue chevron, inside the rail at its top, never overlapping the canvas edge: right-aligned when the rail is open (chevron-left), centred above the icons when collapsed (chevron-right). Hover Primary bg subtle. It is the only open and close control.
+- **A module's own menu** (a list of sections and their pages, when the module has one): drawn in the rail's style, not as a separate white panel: the same 36px pills, icons and gold selection for sections, and 32px 12/16 pills indented under their section for pages (selected: white 15% fill, white Medium text).
+- **Module tabs** (`.module-head`, padding 16 16 0): the module's first tab row is primary `.ds-tabs` (pills with a 16px icon, selected white), its pages a secondary `.ds-subtabs` row. Inside a page, view switches are `.ds-toggle`.
+- **Content** (`.outlet`; `.outlet--module` adds 16 on top; `.page-pad` adds 24 at the sides and bottom): the page starts with `.ds-page-head` (32px round back arrow, 20/24 SemiBold title, actions at the end), then sections (`.ds-section`) 16 apart. Lists and registers are a `.ds-table` inside a white section with its toolbar.
+- **Breadcrumbs**, when a screen has them: one line above the page header, 12/16, links Primary text default, the current page Global text secondary.
 
 ## Rules that catch most mistakes
 
@@ -51,4 +66,4 @@ Don't invent a style. Follow the gap protocol in `references/registry.md`:
 
 ## Keeping this package current
 
-`assets/sdz.css`, `references/registry.md` and `references/tokens.md` are generated from the SDZ Control Tower repo (`app/src/styles.scss`, `DESIGN_SYSTEM.md`, `DESIGN_TOKENS.md`). Update them there, then recompile and copy (see the repo README). Never edit them here by hand.
+`assets/sdz.css`, `assets/shell.css`, `references/registry.md` and `references/tokens.md` are generated from the SDZ Control Tower repo (`app/src/styles.scss`, `app/src/app/layout/shell.scss`, `DESIGN_SYSTEM.md`, `DESIGN_TOKENS.md`). Update them there, then recompile and copy (see the repo README). Never edit them here by hand.
