@@ -1,5 +1,5 @@
 /* SDZ design system: shared CSS (tokens + .ds-* components).
-   Compiled from SDZ_control_tower/app/src/styles.scss on 2026-11-25. Do not edit by hand: change the source, recompile, copy here.
+   Compiled from SDZ_control_tower/app/src/styles.scss on 2026-12-16. Do not edit by hand: change the source, recompile, copy here.
    Load DM Sans first: https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap
    Asset URLs are relative to this file (background-pattern.png, frontdoor-bg.webp, patterns/).
    Post-compile edits: asset URLs made relative; app-icon selectors widened to :is(app-icon, svg.lucide) for plain HTML with Lucide. */
@@ -85,6 +85,7 @@
   --inverse-10: rgba(11, 11, 11, 0.10);
   --inverse-50: rgba(11, 11, 11, 0.50);
   --subtle-15: rgba(233, 237, 243, 0.15);
+  --subtle-75: rgba(233, 237, 243, 0.75);
   --primary-5: rgba(7, 54, 187, 0.05);
   --secondary-brand-25: rgba(186, 137, 56, 0.25);
   --ai-highlight-text: #351a8d;
@@ -582,7 +583,8 @@ select:not([multiple]):not([size]) {
   box-shadow: var(--focus-ring);
 }
 
-/* Toggle tab (segmented control): container padding 4 on bg-subtle, segments 28 high, padding 6/12, 12/16; selected white Medium, no shadow. */
+/* Toggle tab group (Figma 869:60725, read 16 Dec 2026): container padding 4 on Subtle transparent 75% (#e9edf3bf), segments 28 high,
+   padding 6/12, gap 6, 12/16 Medium in both states; selected white pill, text primary, icon primary blue; unselected text and icon secondary; no shadow. */
 .ds-toggle {
   display: inline-flex;
   flex-wrap: wrap;
@@ -592,7 +594,7 @@ select:not([multiple]):not([size]) {
   max-width: 100%;
   padding: var(--spacing-xs);
   border-radius: var(--corner-full);
-  background: var(--global-bg-subtle);
+  background: var(--subtle-75);
 }
 
 .ds-toggle > label > input[type=radio], .ds-toggle > label > input[type=checkbox] {
@@ -612,7 +614,7 @@ select:not([multiple]):not([size]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-sm);
   min-width: 48px;
   height: 28px;
   padding: var(--spacing-sm) var(--spacing-xl);
@@ -623,7 +625,7 @@ select:not([multiple]):not([size]) {
   font-family: inherit;
   font-size: 12px;
   line-height: 16px;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--global-text-secondary);
   text-decoration: none;
   white-space: nowrap;
@@ -636,6 +638,9 @@ select:not([multiple]):not([size]) {
   background: var(--global-white);
   color: var(--global-text-primary);
   font-weight: 500;
+}
+.ds-toggle > button.on :is(app-icon, svg.lucide), .ds-toggle > button.on svg, .ds-toggle > button.active :is(app-icon, svg.lucide), .ds-toggle > button.active svg, .ds-toggle > button.is-active :is(app-icon, svg.lucide), .ds-toggle > button.is-active svg, .ds-toggle > button[aria-selected=true] :is(app-icon, svg.lucide), .ds-toggle > button[aria-selected=true] svg, .ds-toggle > button[aria-pressed=true] :is(app-icon, svg.lucide), .ds-toggle > button[aria-pressed=true] svg, .ds-toggle > button[aria-checked=true] :is(app-icon, svg.lucide), .ds-toggle > button[aria-checked=true] svg, .ds-toggle > button:has(> input:checked) :is(app-icon, svg.lucide), .ds-toggle > button:has(> input:checked) svg, .ds-toggle > a.on :is(app-icon, svg.lucide), .ds-toggle > a.on svg, .ds-toggle > a.active :is(app-icon, svg.lucide), .ds-toggle > a.active svg, .ds-toggle > a.is-active :is(app-icon, svg.lucide), .ds-toggle > a.is-active svg, .ds-toggle > a[aria-selected=true] :is(app-icon, svg.lucide), .ds-toggle > a[aria-selected=true] svg, .ds-toggle > a[aria-pressed=true] :is(app-icon, svg.lucide), .ds-toggle > a[aria-pressed=true] svg, .ds-toggle > a[aria-checked=true] :is(app-icon, svg.lucide), .ds-toggle > a[aria-checked=true] svg, .ds-toggle > a:has(> input:checked) :is(app-icon, svg.lucide), .ds-toggle > a:has(> input:checked) svg, .ds-toggle > label.on :is(app-icon, svg.lucide), .ds-toggle > label.on svg, .ds-toggle > label.active :is(app-icon, svg.lucide), .ds-toggle > label.active svg, .ds-toggle > label.is-active :is(app-icon, svg.lucide), .ds-toggle > label.is-active svg, .ds-toggle > label[aria-selected=true] :is(app-icon, svg.lucide), .ds-toggle > label[aria-selected=true] svg, .ds-toggle > label[aria-pressed=true] :is(app-icon, svg.lucide), .ds-toggle > label[aria-pressed=true] svg, .ds-toggle > label[aria-checked=true] :is(app-icon, svg.lucide), .ds-toggle > label[aria-checked=true] svg, .ds-toggle > label:has(> input:checked) :is(app-icon, svg.lucide), .ds-toggle > label:has(> input:checked) svg {
+  color: var(--primary-icon-default);
 }
 .ds-toggle > button:disabled, .ds-toggle > a:disabled, .ds-toggle > label:disabled {
   color: var(--global-text-disabled);
@@ -660,7 +665,7 @@ select:not([multiple]):not([size]) {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--spacing-xl);
+  gap: var(--spacing-md);
   min-width: 0;
   height: 190px;
   padding: var(--spacing-xl);
@@ -734,6 +739,14 @@ select:not([multiple]):not([size]) {
   background: var(--global-white);
   color: var(--global-text-primary);
   transition: box-shadow var(--motion-fast);
+}
+
+/* Card text never overflows (user, 15 Dec 2026): titles and descriptions stop at two lines with an ellipsis; the quick card description keeps clear of its arrow. */
+.ds-frontdoor__title, .ds-quickcard__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .ds-frontdoor__pattern {
@@ -863,11 +876,12 @@ select:not([multiple]):not([size]) {
 
 .ds-quickcard__desc {
   margin: 0;
+  padding-right: var(--spacing-xxl);
   font-size: 11px;
   line-height: 16px;
   color: var(--global-text-secondary);
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1002,6 +1016,11 @@ a.ds-brief__row:hover {
 a.ds-brief__row:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+
+/* A section that holds DotZ briefing groups takes the AI colour on its title icon too, so the whole rail reads as one AI panel (user, 15 Dec 2026). */
+.ds-section:has(> .ds-brief) > .ds-section__head .ds-section__title :is(app-icon, svg.lucide) {
+  color: var(--digest-icon);
 }
 
 .ds-brief__icon {
@@ -1531,6 +1550,55 @@ a.ds-kpi:focus-visible, button.ds-kpi:focus-visible {
 .ds-page-head__meta b {
   font-weight: 500;
   color: var(--global-text-secondary);
+}
+
+/* Status tags under a record title (Gap: base rule, Tasama plan header): "Label:" then a .ds-chip, a Version ▾ menu button, then people as
+   "Label: <b>value</b>". 12/16 tertiary labels, secondary values. */
+.ds-statustags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md) var(--spacing-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--global-text-tertiary);
+}
+.ds-statustags > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+.ds-statustags b {
+  font-weight: 500;
+  color: var(--global-text-secondary);
+}
+
+.ds-statustags__version {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  height: 24px;
+  box-sizing: border-box;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--global-border-subtle);
+  border-radius: var(--corner-full);
+  background: var(--global-white);
+  font: inherit;
+  color: var(--global-text-tertiary);
+  cursor: pointer;
+}
+.ds-statustags__version:hover {
+  background: var(--inverse-5);
+}
+.ds-statustags__version[aria-expanded=true] {
+  border-color: var(--primary-border-default);
+}
+.ds-statustags__version:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .ds-page-head__end {
@@ -2099,6 +2167,12 @@ details.ds-collapse:not([open]) {
   box-shadow: var(--focus-ring);
   border-radius: var(--corner-md);
 }
+:is(.ds-table, table.t) th .sort :is(app-icon, svg.lucide) {
+  color: var(--global-icon-light);
+}
+:is(.ds-table, table.t) th .sort.on :is(app-icon, svg.lucide) {
+  color: var(--primary-text-default);
+}
 
 :is(.ds-table, table.t) tbody tr.clickable {
   cursor: pointer;
@@ -2295,6 +2369,29 @@ details.ds-collapse:not([open]) {
   background: var(--global-surface-raised);
 }
 
+/* Pressed or open (a filter is on, a menu is open) and the 24px size inside fields. */
+.icon-btn.on, .icon-btn[aria-expanded=true] {
+  background: var(--primary-5);
+  color: var(--primary-text-default);
+}
+
+.icon-btn--sm {
+  width: 24px;
+  height: 24px;
+  padding: var(--spacing-xs);
+}
+
+/* Register tools (PMO register pattern, every module; user 15 Dec 2026): right of the register title, 28px icon buttons in the order
+   search (app-search-toggle), group, filter, export, columns, then the CTA last. */
+.ds-regtools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-xs);
+  margin-left: auto;
+}
+
 /* Fields: label 12/16 Medium (required marker <b>*</b>), field 44 pill, hint 11/16 tertiary, error 11/16 error. */
 .field {
   display: flex;
@@ -2360,6 +2457,31 @@ details.ds-collapse:not([open]) {
   background-color: var(--global-surface-subtle);
   border-color: var(--global-border-subtle);
   color: var(--global-text-tertiary);
+}
+
+/* Read-only form (a record opened to view, DESIGN_TOKENS Input Read-only): values read as text, not as disabled controls. Put .ds-readonly on the
+   <fieldset disabled> (or any wrapper); fields keep their shape on a white fill, text stays secondary, no select chevron, no resize grip. */
+.ds-readonly :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea, .input, .pick__trigger):is(:disabled, [aria-disabled=true]), .ds-readonly:disabled .input {
+  background-color: var(--global-white);
+  border-color: var(--global-border-subtle);
+  color: var(--global-text-secondary);
+  -webkit-text-fill-color: var(--global-text-secondary);
+  opacity: 1;
+  cursor: default;
+}
+
+.ds-readonly select:disabled {
+  background-image: none;
+}
+
+/* An empty value keeps the placeholder colour, so "Select priority" never reads as an answer. */
+.ds-readonly select:disabled:has(option[value=""]:checked) {
+  color: var(--global-text-disabled);
+  -webkit-text-fill-color: var(--global-text-disabled);
+}
+
+.ds-readonly textarea:disabled {
+  resize: none;
 }
 
 .input--sm {
@@ -2681,10 +2803,10 @@ td:is(.empty, .empty--inline) {
   height: 36px;
 }
 
-/* Tab frame (Gap: base rule, user 17 Nov 2026): secondary tabs sit at the top INSIDE the white frame they switch, never on the grey canvas.
-   One .ds-section look; white sections rendered inside it go flat (no border, padding or fill) and are split by a 1px divider, so there is no box in a box.
-   Drawers and modals inside keep their own cards. */
-.ds-tabframe {
+/* Page body frame (Gap: base rule, user 15 Dec 2026; replaces the 17 Nov "flat cards" tab frame). Every page's body sits in ONE white
+   frame below the page title and primary tabs, which stay on the grey canvas. Secondary tabs sit at the top inside it. Cards inside keep
+   their own subtle border (frame, then cards, as in the Tasama configuration pages). .ds-tabframe is the older name of the same frame. */
+.ds-body, .ds-tabframe {
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
@@ -2696,21 +2818,10 @@ td:is(.empty, .empty--inline) {
   background: var(--global-white);
 }
 
-/* White cards rendered inside the frame (sections, PMO panels, register cards) go flat; drawers and modals keep theirs. */
-.ds-tabframe :is(.ds-section, .panel, .rg-card):not([role=dialog]):not(:is([role=dialog], app-bp-modal) *) {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
-.ds-tabframe :is(.ds-section, .panel, .rg-card):not([role=dialog]):not(:is([role=dialog], app-bp-modal) *) + :is(.ds-section, .panel, .rg-card) {
-  padding-top: var(--section-gap);
-  border-top: 1px solid var(--global-border-subtle);
-}
-
-/* Strategy & Horizon Scanning page cards (.card) switched by the tabs go flat the same way. */
-.ds-tabframe > :is(section, div).card {
+/* A lone card that is the frame's only content (directly or through up to two wrappers) goes flat, so there is no box in a box (user, 15 Dec 2026); two or more cards keep their borders. */
+:is(.ds-body, .ds-tabframe) > :is(.ds-section, .panel, .card, .rg-card):only-child:not([role=dialog]),
+:is(.ds-body, .ds-tabframe) > :only-child > :is(.ds-section, .panel, .card, .rg-card):only-child:not([role=dialog]),
+:is(.ds-body, .ds-tabframe) > :only-child > :only-child > :is(.ds-section, .panel, .card, .rg-card):only-child:not([role=dialog]) {
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -2718,18 +2829,23 @@ td:is(.empty, .empty--inline) {
   box-shadow: none;
 }
 
-.ds-tabframe > :is(section, div).card + .card {
-  padding-top: var(--section-gap);
-  border-top: 1px solid var(--global-border-subtle);
+/* A side menu inside the frame is grey and its selected row is white (colours swapped from the white menu used on the grey canvas). */
+:is(.ds-body, .ds-tabframe) .ds-snav {
+  background: var(--global-surface-subtle);
+  border: 0;
 }
 
-/* A white side menu inside the frame becomes a plain menu with a divider on its right. */
-.ds-tabframe .ds-snav--white {
+:is(.ds-body, .ds-tabframe) .ds-snav :is(.ds-snav__link.on, .ds-snav__item.on, .ds-snav__group[open] > .ds-snav__parent) {
+  background: var(--global-white);
+  font-weight: 500;
+}
+
+:is(.ds-body, .ds-tabframe) .ds-snav .ds-snav__parent {
   background: transparent;
-  border: 0;
-  border-right: 1px solid var(--global-border-subtle);
-  border-radius: 0;
-  padding-left: 0;
+}
+
+:is(.ds-body, .ds-tabframe) .ds-snav :is(.ds-snav__link, .ds-snav__item, .ds-snav__parent):not(.on):hover {
+  background: var(--inverse-5);
 }
 
 /* ---------- Filters (SDZ Figma page "Filter Components" 1325:61311, packaged 25 Nov 2026) ----------
@@ -2740,6 +2856,130 @@ td:is(.empty, .empty--inline) {
   --utility-gray-300: #d3d3d3; /* Figma Utility colors/Gray/utility gray 300: checkbox ring */
   --corner-xs: 4px; /* Figma Corner/Corner xs: range track */
   --corner-sm: 6px; /* Figma Corner/Corner sm: checkbox */
+}
+
+/* Joined summary tabs (Gap: base rule, user 15 Dec 2026; pattern from Tasama's Manage My Work, drawn in SDZ tokens).
+   Two summary cards act as tabs; the selected one joins the panel below it (same colour, a curved inner corner),
+   the other floats on its own colour. Warm = --secondary-bg-subtle, cool = --global-surface-raised. */
+.ds-sumtabs {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ds-sumtabs__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--section-gap);
+  align-items: start;
+}
+
+.ds-sumtab {
+  --sumtab-bg: var(--global-surface-subtle);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  padding: var(--panel-padding);
+  border-radius: var(--corner-xl);
+  background: var(--sumtab-bg);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow var(--motion-fast);
+}
+
+.ds-sumtab--warm {
+  --sumtab-bg: var(--secondary-bg-subtle);
+}
+
+.ds-sumtab--cool {
+  --sumtab-bg: var(--global-surface-raised);
+}
+
+.ds-sumtab:not(.on):hover {
+  box-shadow: var(--shadow-primary);
+}
+
+.ds-sumtab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-sumtab.on {
+  margin-bottom: 0;
+  padding-bottom: calc(var(--panel-padding) + var(--spacing-lg));
+  border-radius: var(--corner-xl) var(--corner-xl) 0 0;
+}
+
+.ds-sumtab.on::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--corner-xl);
+  height: var(--corner-xl);
+  pointer-events: none;
+}
+
+.ds-sumtab.on:first-child::after {
+  right: calc(-1 * var(--corner-xl));
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--corner-xl) - 0.5px), var(--sumtab-bg) var(--corner-xl));
+}
+
+.ds-sumtab.on:last-child::after {
+  left: calc(-1 * var(--corner-xl));
+  background: radial-gradient(circle at 0 0, transparent calc(var(--corner-xl) - 0.5px), var(--sumtab-bg) var(--corner-xl));
+}
+
+.ds-sumtab__copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxs);
+  min-width: 0;
+}
+
+.ds-sumtab__title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--global-text-primary);
+}
+
+.ds-sumtab__sub {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--global-text-secondary);
+}
+
+.ds-sumtab__big {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--global-text-primary);
+}
+
+.ds-sumtabs__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  min-width: 0;
+  padding: var(--panel-padding);
+  border-radius: var(--corner-xl);
+  border-top-left-radius: 0;
+}
+
+.ds-sumtabs--second .ds-sumtabs__panel {
+  border-top-left-radius: var(--corner-xl);
+  border-top-right-radius: 0;
+}
+
+.ds-sumtabs__panel--warm {
+  background: var(--secondary-bg-subtle);
+}
+
+.ds-sumtabs__panel--cool {
+  background: var(--global-surface-raised);
 }
 
 /* Count badge: 16 high pill, 10/12 tertiary on inverse-5 (Figma "Count badge" 487:85347). */

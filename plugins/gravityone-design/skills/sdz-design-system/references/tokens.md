@@ -1,4 +1,4 @@
-> Copied from the SDZ Control Tower repo (`DESIGN_TOKENS.md`) on 2026-11-25. File paths and component names below (for example `app/src/styles.scss`, `app-pmo-drawer`) refer to that Angular app, the reference implementation. In a plain HTML prototype, use the same class names with `assets/sdz.css`. Do not edit here; see the repo README.
+> Copied from the SDZ Control Tower repo (`DESIGN_TOKENS.md`) on 2026-12-16. File paths and component names below (for example `app/src/styles.scss`, `app-pmo-drawer`) refer to that Angular app, the reference implementation. In a plain HTML prototype, use the same class names with `assets/sdz.css`. Do not edit here; see the repo README.
 
 # SDZ Design System: Tokens and Component Specs
 
@@ -474,13 +474,56 @@ body { font-family: var(--font-body); font-variation-settings: "opsz" 14; color:
   - Role in 12/16 Regular `--surface-75`.
   - Avatar: 40px circle, bg `--surface-25`, initials 16/24 white. The component says Medium 500 with -0.08 tracking; the screens use SemiBold. Prefer the component.
 
+**Profile menu and role switcher (Gap: base rule, user 21 Dec 2026)**
+
+The header's user block opens the account menu. Figma has the user block but no menu, so this is built from the §4.7 menu panel and SDZ tokens. Every SDZ product builds it this way, with these class names.
+
+- **Trigger** `.profile-chip`: the user block above as one `<button>` (name, role, `.avatar`), `aria-haspopup="menu"`, `aria-expanded`, `aria-controls` the menu id, and an `aria-label` that says the name and role ("Account menu, Sara Al-Harbi, PMO Hub"). Focus: `--focus-ring` around the whole chip. An optional presence dot on the avatar is 10px `--success-icon-subtle` with a 2px ring in the header colour (token gap below).
+- **Panel** `.user-menu`, `role="menu"` with an `aria-label` ("Account menu"):
+  - min-width 260, `--global-white`, 1px `--global-border-subtle`, radius `--corner-lg` (10), padding `--spacing-sm` (6), `--shadow-primary`.
+  - `--spacing-sm` below the trigger, anchored with `inset-inline-end: 0` (never `right: 0`), z-index above the header.
+- **Header** `.user-menu-header` (`aria-hidden="true"`: the trigger already names the user): gap `--spacing-lg`, padding `--spacing-md` `--spacing-lg`.
+  - `.user-menu-avatar`: 36px circle, `--primary-bg-raised`, initials 14/20 SemiBold `--primary-text-default`; a photo fills the circle (`object-fit: cover`).
+  - `.user-menu-copy`: name 14/20 SemiBold `--global-text-primary`, current role 12/16 Regular `--global-text-tertiary`. Both one line with an ellipsis.
+- **Divider** `.user-menu-divider`: 1px `--global-border-subtle`, margin `--spacing-xs` 0, `role="separator"`.
+- **Switch role** `.switch-role-section`, `role="group"`, `aria-label="Switch role"`:
+  - `.switch-role-label` "Switch role": 11/16 Medium `--global-text-tertiary`, sentence case (not upper case), padding `--spacing-sm` `--spacing-lg` `--spacing-xs`, `aria-hidden="true"` (the group label is read instead).
+  - One `.switch-role-item` per role, `role="menuitemradio"`: a 16px `users` icon (or the product's own icon for that role), the role name in `.switch-role-name` (flex 1, ellipsis), then the 8px `.switch-role-dot` at the inline end.
+  - Order: the product's fixed role order, the same every time. The active role stays in its place; it never jumps to the top.
+- **Actions** `.user-menu-item`, `role="menuitem"`: 16px leading icon, then the label. "My profile" (`user`), a divider, then "Log out" (`log-out`, `.logout`). Products may add rows between My profile and the last divider (for example Settings, Reset demo); Log out is always last and alone.
+- **Rows** (role items and actions alike) use the §4.7 menu item metrics: min-height 36, padding `--spacing-md` `--spacing-xl`, radius `--corner-full`, gap `--spacing-md`, 12/16 Regular `--global-text-primary`, icon `--global-icon-default`, `text-align: start`, width 100%.
+
+| State | Rows | Role item | Log out |
+|---|---|---|---|
+| Rest | transparent | dot hidden | text and icon `--error-text-default` |
+| Hover | `--inverse-5` | `--inverse-5` | `--error-bg-subtle` |
+| Focus (keyboard) | `--focus-ring`, no outline | same | same |
+| Active role | | `aria-checked="true"`, `aria-disabled="true"`, Medium, `--global-text-primary` at full strength (never dimmed: it is the current role, not an unavailable one), dot `--primary-bg-bold`, no hover fill | |
+| Switching | | the chosen row shows a 12px `.switch-role-spinner` (`--global-border-default` ring, `--primary-bg-bold` arc) in place of the dot; every role row is `aria-disabled` until it ends | |
+| Switch failed | | `.switch-role-error` under the list: 12/16 `--error-text-default`, `role="alert"`, padding 0 `--spacing-lg`; the old role stays checked | |
+| Disabled | `--global-text-disabled`, no hover | | "Logging out…" while it runs |
+
+**When to show Switch role.** Only when the signed-in user holds two or more roles. With one role, leave out the label, the group and the divider after it; never show a list of one, a disabled list or an empty group. The role under the name (trigger and header) always shows.
+
+**Keyboard and screen readers** (WAI-ARIA menu button pattern):
+- Enter, Space or Arrow Down on the trigger opens the menu and moves focus to the first row; Arrow Up opens it on the last row.
+- Arrow Down and Arrow Up move through every row, the active role included, and wrap; Home and End jump to the first and last row. One row has `tabindex="0"`, the rest `-1`. Dividers, the label and the header take no focus.
+- Enter or Space on a role switches to it; on the active role it does nothing. Enter or Space on an action runs it.
+- Escape closes the menu and puts focus back on the trigger. Tab closes it and lets focus move on. A click outside closes it.
+- After a role switch, close the menu, return focus to the trigger (now showing the new role) and announce it through a polite live region ("Switched to Executive").
+- The active role uses `aria-disabled`, not the `disabled` attribute, so arrow keys still reach it and screen readers read it as checked.
+
+**RTL (Arabic).** Build with logical properties only (`inset-inline-end`, `padding-inline`, `margin-inline`, `text-align: start`); nothing mirrors on its own, because the products do not run rtlcss. In RTL the chip sits at the header's left, the menu opens from the left edge of the chip, icons lead on the right and the dot trails on the left. Mirror only the directional `log-out` icon (`[dir="rtl"] .logout svg { transform: scaleX(-1) }`); `users` and `user` stay as they are. Names and roles in Arabic keep the same type sizes.
+
+**Copy.** "Switch role", "My profile", "Log out" (the verb; "Logout" is the noun). Role names as the product defines them, in title case only when they are proper names of modules (PMO Hub).
+
 **Footer (1044:63929)**
 - 32 high, border-top 1px `--global-border-default`, padding 12 / 12 / 4, space-between.
 - "made by" in 11/16 `--global-text-tertiary`.
 
 ### 4.3 Tabs (page 15:22)
 
-**Placement (user, 17 Nov 2026):** secondary tabs (`.ds-subtabs`) sit at the top inside the white frame they switch, never on the grey canvas. When they switch several white cards, use `.ds-tabframe` (DESIGN_SYSTEM.md): one frame, the cards inside go flat. ds-check DS7 flags a row with no frame.
+**Placement (user, 17 Nov 2026):** secondary tabs (`.ds-subtabs`) sit at the top inside the white frame they switch, never on the grey canvas. The frame is the page body frame `.ds-body` (DESIGN_SYSTEM.md, user 15 Dec 2026): every page's body sits in one white frame below its title and primary tabs; cards inside keep their own border, and a side menu inside is grey with a white selected row.
 
 **Primary pill tab (component 869:60488; the main nav row in 286:35292)**
 - **Decided 11 Nov 2026 (user):** the main and page navigation rows follow the screen frame **362:50329**, not the component's blue fill. This replaces the earlier "component is the source of truth" note.
@@ -505,10 +548,11 @@ body { font-family: var(--font-body); font-variation-settings: "opsz" 14; color:
 - Unselected: `--global-text-secondary`.
 
 **Toggle tab / segmented control ("Tab toggle")**
-- Container: bg `--global-bg-subtle` #f5f7fa in the screens (`--subtle-75` in the component), padding 4, radius full.
-- Segment: min-width 48, padding 4px 8px (screens) or 6px 12px (component, height 28), radius full, 12/16.
-- Selected segment: bg white, Medium, `--global-text-primary`.
-- Unselected segment: transparent, Regular, `--global-text-secondary`.
+- Component: Toggle tab group (869:60725), toggle tab (869:60648). The component wins over the older screens (user, 16 Dec 2026).
+- Container: bg `--subtle-75` (#e9edf3 at 75%), padding 4, radius full. (Older screens drew `--global-bg-subtle` #f5f7fa.)
+- Segment: min-width 48, padding 6px 12px, height 28, gap 6 between icon, label and count, radius full, 12/16 Medium in both states.
+- Selected segment: bg white, `--global-text-primary`, leading icon `--primary-icon-default` (blue).
+- Unselected segment: transparent, `--global-text-secondary` text and icon.
 - No shadow.
 
 ### 4.4 Cards and widgets (page 15:15 and screens)
@@ -889,3 +933,5 @@ Classes in DESIGN_SYSTEM.md "Filters". Values read with the Figma MCP (design co
 15. **Navigation gaps (UI audit phase 2, 17 Nov 2026)**, built from SDZ tokens and registered in DESIGN_SYSTEM.md as Gap: base rule: a side-nav sub-line `.ds-snav__sub` and flat-menu group label `.ds-snav__heading`; a count inside a toggle segment `.ds-toggle__count`; a one-line scrolling tab row `.ds-tabs--scroll`; the page header `.ds-page-head` (32px back button, h1 20/24, optional meta line, actions right); the in-page back link `.ds-back-link`; the Manage my work summary tab cards. Replace them if the file adds equivalents.
 
 16. **Removable chip (UI audit phase 4, 17 Nov 2026).** The Chips & Filters page has no remove control. Built as `.ichip--remove` (interactive chip, 2px right padding) with a trailing `.ichip__x` button (20px round, transparent, hover `--inverse-5`, focus ring); a whole-button chip that clears a filter carries a trailing 12px x icon instead. Plain static labels in Strategy & Horizon Scanning stay white: `.ds-chip--neutral.ds-chip--unfilled` (user, 17 Nov 2026).
+
+17. **Profile menu and role switcher (21 Dec 2026).** The Header & Footers page draws the user block (name, role, avatar) but no menu. Every SDZ product needs one, and the Control Tower shell and the SPMO product had each built it with the same class names but different sizes, label case and behaviour. Now one Gap: base rule (§4.2, registry *Shell and navigation*). Token gaps: there is no presence ("online") token, so the avatar dot uses `--success-icon-subtle`; no `--error-icon-default`, so the Log out icon takes `currentColor` (`--error-text-default`); no avatar size tokens (36 in the menu, 40 in the header). Ask the design owner to add the menu, a presence colour and avatar sizes to Figma.

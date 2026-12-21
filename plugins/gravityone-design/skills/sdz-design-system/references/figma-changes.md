@@ -17,6 +17,7 @@ Checked 25 Nov 2026 against the SDZ Figma file (`GOoqbxrNv9TxD8dmxoZ7O5`). `toke
 | Color UI rules | New frame on Colors (`1219:40409`) | Added as `color-rules.md` |
 | Type style names | Sizes moved up one name: Text lg = 14/20, Text xl = 16/24, Text xxl = 18/28 (16/24 tracking -0.08, 18/28 tracking -0.09) | Sizes are unchanged, only names. `tokens.md` §2 still uses the old names (Text md = 14/20, Text lg = 16/24, Text xl = 18/28) |
 | Shadow side drawer | New effect: `-4px 0 8px` Inverse 10% | `--shadow-side-drawer`, used by `.ds-filter-drawer`. Other drawers keep the `--drawer-*` tokens |
+| Toggle tab group | Component `869:60725`: track Subtle transparent 75% (#e9edf3bf), Medium in both states, gap 6, selected icon primary blue | **Packaged 16 Dec 2026:** `.ds-toggle` now follows the component (was `--global-bg-subtle`, Regular unselected); new token `--subtle-75`; tokens §4.3 |
 
 ## To do (in the SDZ Control Tower repo, then re-package)
 

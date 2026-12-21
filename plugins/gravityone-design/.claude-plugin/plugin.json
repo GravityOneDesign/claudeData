@@ -1,6 +1,6 @@
 {
   "name": "gravityone-design",
   "description": "GravityONE design systems for prototypes and interactive work: asks whether work is for SDZ, then applies the SDZ design system.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": { "name": "GravityONE" }
 }

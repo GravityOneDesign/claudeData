@@ -3,7 +3,8 @@
    Do not edit by hand: change the source, recompile, copy here. Load after sdz.css (it uses its tokens).
    Post-compile edits: the component :host rule removed; .page-pad added (page content padding: --page-gutter 16, as measured on the Control Tower pages);
    .round-button added (the header search and tasks buttons, from shared/universal-search.ts and task-inbox.ts);
-   button fill by surface added (2 Dec 2026): the CTA pill is white on grey surfaces, light blue on white ones. */
+   button fill by surface added (2 Dec 2026): the CTA pill is white on grey surfaces, light blue on white ones;
+   filled icon button fill by surface added (16 Dec 2026): grey on white surfaces, white on grey ones. */
 /* SDZ Control Tower shell. Design system Main layout (985:82686) and Overview (286:35292); tokens in styles.scss. */
 
 /* The blue shell frames the grey canvas on every side; only the canvas scrolls (DESIGN_TOKENS.md §3.1). */
@@ -505,4 +506,25 @@
 }
 .ds-section :is(.ds-subsection, .ds-info-tile) {
   --btn-fill: var(--global-white);
+}
+
+/* Filled icon button fill by surface (16 Dec 2026), as the buttons: grey on white surfaces, white on grey ones. Icon buttons
+   stay neutral (secondary icon); a blue fill is only the CTA's icon disc, never a navigation button such as previous / next. */
+.icon-btn--filled:not(.on):not([aria-expanded=true]) {
+  background: var(--icon-btn-fill, var(--global-surface-subtle));
+  color: var(--global-text-secondary);
+}
+.icon-btn--filled:not(.on):not([aria-expanded=true]):hover:not(:disabled) {
+  background: var(--global-surface-raised);
+  color: var(--global-text-primary);
+}
+.canvas,
+:is(.ds-subsection, .ds-info-tile, .ds-quickcard) {
+  --icon-btn-fill: var(--global-white);
+}
+:is(.ds-section, .ds-widget, .ds-filter-drawer, .ds-filter-popover, .ds-filter-group, [role=dialog], .menu__panel) {
+  --icon-btn-fill: var(--global-surface-subtle);
+}
+.ds-section :is(.ds-subsection, .ds-info-tile) {
+  --icon-btn-fill: var(--global-white);
 }
